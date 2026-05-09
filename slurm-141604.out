@@ -1,0 +1,138 @@
+========================================
+Job ID     : 141604
+Node       : n01
+GPUs       : 
+Start time : Sat May  9 04:47:08 PM EDT 2026
+Python     : /home/export/jdingram/.conda/envs/parametric-cd/bin/python
+========================================
+2026-05-09 16:47:18  ================================================================
+2026-05-09 16:47:18    XP NPE+LF2I pipeline  run=no_selection_bias_weighted_v13_downsampled  bias=good  device=cpu
+2026-05-09 16:47:18  ================================================================
+2026-05-09 16:47:18  ────────────────────────────────────────────────────────────────
+2026-05-09 16:47:18  STEP 1  Load catalog and apply quality tiers
+2026-05-09 16:47:28    Raw: 502,311
+2026-05-09 16:47:28    Good:     202,970  (40.4% of raw)
+2026-05-09 16:47:28    Pristine: 123,804  (61.0% of good)
+2026-05-09 16:47:28  ────────────────────────────────────────────────────────────────
+2026-05-09 16:47:28  STEP 2  Split  (bias_setting=good)
+2026-05-09 16:47:28    Train (good): 121,781  Calib (good): 71,040  Diag (good): 10,149
+2026-05-09 16:47:28    Subsampled 50%: train=60,890  calib=35,520  diag=5,074
+2026-05-09 16:47:28    Prior: KDE (bandwidth='scott') on theta_train
+2026-05-09 16:47:28  ────────────────────────────────────────────────────────────────
+2026-05-09 16:47:28  STEP 3  Training NPE  estimator=maf  n=60,890  (bias=good)
+ Training neural network. Epochs trained: 1 Training neural network. Epochs trained: 2 Training neural network. Epochs trained: 3 Training neural network. Epochs trained: 4 Training neural network. Epochs trained: 5 Training neural network. Epochs trained: 6 Training neural network. Epochs trained: 7 Training neural network. Epochs trained: 8 Training neural network. Epochs trained: 9 Training neural network. Epochs trained: 10 Training neural network. Epochs trained: 11 Training neural network. Epochs trained: 12 Training neural network. Epochs trained: 13 Training neural network. Epochs trained: 14 Training neural network. Epochs trained: 15 Training neural network. Epochs trained: 16 Training neural network. Epochs trained: 17 Training neural network. Epochs trained: 18 Training neural network. Epochs trained: 19 Training neural network. Epochs trained: 20 Training neural network. Epochs trained: 21 Training neural network. Epochs trained: 22 Training neural network. Epochs trained: 23 Training neural network. Epochs trained: 24 Training neural network. Epochs trained: 25 Training neural network. Epochs trained: 26 Training neural network. Epochs trained: 27 Training neural network. Epochs trained: 28 Training neural network. Epochs trained: 29 Training neural network. Epochs trained: 30 Training neural network. Epochs trained: 31 Training neural network. Epochs trained: 32 Training neural network. Epochs trained: 33 Training neural network. Epochs trained: 34 Training neural network. Epochs trained: 35 Training neural network. Epochs trained: 36 Training neural network. Epochs trained: 37 Training neural network. Epochs trained: 38 Training neural network. Epochs trained: 39 Training neural network. Epochs trained: 40 Training neural network. Epochs trained: 41 Training neural network. Epochs trained: 42 Training neural network. Epochs trained: 43 Training neural network. Epochs trained: 44 Training neural network. Epochs trained: 45 Training neural network. Epochs trained: 46 Training neural network. Epochs trained: 47 Training neural network. Epochs trained: 48 Training neural network. Epochs trained: 49 Training neural network. Epochs trained: 50 Training neural network. Epochs trained: 51 Training neural network. Epochs trained: 52 Training neural network. Epochs trained: 53 Training neural network. Epochs trained: 54 Training neural network. Epochs trained: 55 Training neural network. Epochs trained: 56 Training neural network. Epochs trained: 57 Training neural network. Epochs trained: 58 Training neural network. Epochs trained: 59 Training neural network. Epochs trained: 60 Training neural network. Epochs trained: 61 Training neural network. Epochs trained: 62 Training neural network. Epochs trained: 63 Training neural network. Epochs trained: 64 Training neural network. Epochs trained: 65 Training neural network. Epochs trained: 66 Training neural network. Epochs trained: 67 Training neural network. Epochs trained: 68 Training neural network. Epochs trained: 69 Training neural network. Epochs trained: 70 Training neural network. Epochs trained: 71 Training neural network. Epochs trained: 72 Training neural network. Epochs trained: 73 Neural network successfully converged after 73 epochs.
+        -------------------------
+        ||||| ROUND 1 STATS |||||:
+        -------------------------
+        Epochs trained: 73
+        Best validation performance: 5.3349
+        -------------------------
+        
+2026-05-09 16:51:34    Done  (245s)
+2026-05-09 16:51:34    Checkpoint saved → data/runs/no_selection_bias_weighted_v13_downsampled/no_selection_bias_weighted_v13_downsampled_npe.pkl  (0.2s)
+2026-05-09 16:51:34  ────────────────────────────────────────────────────────────────
+2026-05-09 16:51:34  STEP 4  Calibrating  n=35,520  (pool=good)
+2026-05-09 16:51:34    Evaluating calibration test statistics...
+2026-05-09 17:18:50    ts_calib: min=-203.53  max=-0.89  (1636s)
+2026-05-09 17:18:50    Fitting ParametricCDFEstimator...  normalize_ts='percentiles', normalize_theta='mean-std'
+Epoch  100/2000  |  loss: 0.03638
+Epoch  200/2000  |  loss: 0.03590
+Epoch  300/2000  |  loss: 0.03568
+Epoch  400/2000  |  loss: 0.03553
+Epoch  500/2000  |  loss: 0.03530
+Epoch  600/2000  |  loss: 0.03514
+Epoch  700/2000  |  loss: 0.03490
+Epoch  800/2000  |  loss: 0.03475
+Epoch  900/2000  |  loss: 0.03460
+Epoch 1000/2000  |  loss: 0.03451
+Epoch 1100/2000  |  loss: 0.03438
+Epoch 1200/2000  |  loss: 0.03431
+Epoch 1300/2000  |  loss: 0.03423
+Epoch 1400/2000  |  loss: 0.03418
+Epoch 1500/2000  |  loss: 0.03414
+Epoch 1600/2000  |  loss: 0.03410
+Epoch 1700/2000  |  loss: 0.03407
+Epoch 1800/2000  |  loss: 0.03405
+Epoch 1900/2000  |  loss: 0.03404
+Epoch 2000/2000  |  loss: 0.03404
+2026-05-09 17:43:42    Done  (1493s)
+2026-05-09 17:43:43    Checkpoint saved → data/runs/no_selection_bias_weighted_v13_downsampled/no_selection_bias_weighted_v13_downsampled_calib.pkl  (0.1s)
+2026-05-09 17:43:43  ────────────────────────────────────────────────────────────────
+2026-05-09 17:43:43  STEP 5  Inference on 20 held-out good-quality stars
+2026-05-09 17:43:43    Building evaluation grid  method='box_uniform'  n=250,000
+2026-05-09 17:43:43    Evaluation grid: (250000, 4)  (good-pool bounds ± 1% buffer)
+2026-05-09 17:43:43    Evaluation grid: (250000, 4)
+2026-05-09 17:43:43      LOGG: [-0.455, 4.889]
+2026-05-09 17:43:43      TEFF: [3109.946, 6495.279]
+2026-05-09 17:43:43      FE_H: [-2.064, 0.866]
+2026-05-09 17:43:43      ALPHA_M: [-0.397, 0.617]
+2026-05-09 17:43:43    Computing LF2I confidence regions...
+
+Calibration already complete
+
+Constructing confidence regions ...
+
+Computing p-values...
+
+Creating set 0...
+2026-05-09 17:43:58    LF2I done  (15s)
+2026-05-09 17:43:58      Star  1: 18,232 / 250,000 accepted
+2026-05-09 17:43:58      Star  2: 25,923 / 250,000 accepted
+2026-05-09 17:43:58      Star  3: 21,257 / 250,000 accepted
+2026-05-09 17:43:58      Star  4: 27,394 / 250,000 accepted
+2026-05-09 17:43:58      Star  5: 26,330 / 250,000 accepted
+2026-05-09 17:43:58      Star  6: 18,926 / 250,000 accepted
+2026-05-09 17:43:58      Star  7: 23,749 / 250,000 accepted
+2026-05-09 17:43:58      Star  8: 22,526 / 250,000 accepted
+2026-05-09 17:43:58      Star  9: 22,009 / 250,000 accepted
+2026-05-09 17:43:58      Star 10: 12,407 / 250,000 accepted
+2026-05-09 17:43:58      Star 11: 23,113 / 250,000 accepted
+2026-05-09 17:43:58      Star 12: 27,551 / 250,000 accepted
+2026-05-09 17:43:58      Star 13: 26,902 / 250,000 accepted
+2026-05-09 17:43:58      Star 14: 27,380 / 250,000 accepted
+2026-05-09 17:43:58      Star 15: 25,696 / 250,000 accepted
+2026-05-09 17:43:58      Star 16: 28,604 / 250,000 accepted
+2026-05-09 17:43:58      Star 17: 25,957 / 250,000 accepted
+2026-05-09 17:43:58      Star 18: 26,382 / 250,000 accepted
+2026-05-09 17:43:58      Star 19: 25,427 / 250,000 accepted
+2026-05-09 17:43:58      Star 20: 26,926 / 250,000 accepted
+2026-05-09 17:43:58    Computing HPD credible regions...
+2026-05-09 17:43:59      Star  1: size=1,131  achieved=0.900
+2026-05-09 17:43:59      Star  2: size=1,078  achieved=0.900
+2026-05-09 17:44:00      Star  3: size=999  achieved=0.900
+2026-05-09 17:44:00      Star  4: size=1,118  achieved=0.900
+2026-05-09 17:44:01      Star  5: size=1,116  achieved=0.900
+2026-05-09 17:44:01      Star  6: size=1,042  achieved=0.900
+2026-05-09 17:44:02      Star  7: size=1,042  achieved=0.900
+2026-05-09 17:44:02      Star  8: size=1,056  achieved=0.900
+2026-05-09 17:44:03      Star  9: size=1,048  achieved=0.900
+2026-05-09 17:44:03      Star 10: size=924  achieved=0.900
+2026-05-09 17:44:04      Star 11: size=1,064  achieved=0.900
+2026-05-09 17:44:04      Star 12: size=1,101  achieved=0.900
+2026-05-09 17:44:05      Star 13: size=1,102  achieved=0.900
+2026-05-09 17:44:06      Star 14: size=1,116  achieved=0.900
+2026-05-09 17:44:06      Star 15: size=1,095  achieved=0.900
+2026-05-09 17:44:07      Star 16: size=1,109  achieved=0.900
+2026-05-09 17:44:07      Star 17: size=1,091  achieved=0.900
+2026-05-09 17:44:08      Star 18: size=1,106  achieved=0.900
+2026-05-09 17:44:08      Star 19: size=1,101  achieved=0.900
+2026-05-09 17:44:09      Star 20: size=1,103  achieved=0.900
+2026-05-09 17:44:09    HPD done  (11s)
+2026-05-09 17:44:09    Evaluating test statistics at true labels...
+2026-05-09 17:44:15    Checkpoint saved → data/runs/no_selection_bias_weighted_v13_downsampled/no_selection_bias_weighted_v13_downsampled_inference.pkl  (0.1s)
+2026-05-09 17:44:15  ────────────────────────────────────────────────────────────────
+2026-05-09 17:44:15  STEP 6  Coverage diagnostics  n_eval=5,000  (pool=good)
+2026-05-09 17:46:05    Mean coverage: 0.059  (nominal: 0.900)  (111s)
+2026-05-09 17:46:05    Checkpoint saved → data/runs/no_selection_bias_weighted_v13_downsampled/no_selection_bias_weighted_v13_downsampled_diag.pkl  (0.0s)
+2026-05-09 17:46:05  ────────────────────────────────────────────────────────────────
+2026-05-09 17:46:05  Pipeline complete.
+2026-05-09 17:46:05    Run directory : /home/export/jdingram/main/metals-xp/data/runs/no_selection_bias_weighted_v13_downsampled
+2026-05-09 17:46:05    bias_setting  : good
+2026-05-09 17:46:05    npe           : data/runs/no_selection_bias_weighted_v13_downsampled/no_selection_bias_weighted_v13_downsampled_npe.pkl
+2026-05-09 17:46:05    calib         : data/runs/no_selection_bias_weighted_v13_downsampled/no_selection_bias_weighted_v13_downsampled_calib.pkl
+2026-05-09 17:46:05    inference     : data/runs/no_selection_bias_weighted_v13_downsampled/no_selection_bias_weighted_v13_downsampled_inference.pkl
+2026-05-09 17:46:05    diag          : data/runs/no_selection_bias_weighted_v13_downsampled/no_selection_bias_weighted_v13_downsampled_diag.pkl
+2026-05-09 17:46:05  ================================================================
+========================================
+End time : Sat May  9 05:46:09 PM EDT 2026
+========================================

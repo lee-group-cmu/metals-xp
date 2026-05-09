@@ -4,8 +4,8 @@
 
 
 # ── Run identity ──────────────────────────────────────────────────────────────
-RUN_NAME = 'selection_bias_brier_v9'
-RUN_DIR  = 'data/runs/selection_bias_brier_v9'
+RUN_NAME = 'selection_bias_brier_v10'
+RUN_DIR  = 'data/runs/selection_bias_brier_v10'
 
 # Bias Setting
 BIAS_SETTING = 'pristine'
@@ -40,8 +40,8 @@ EMPIRICAL_PRIOR_BANDWIDTH = 'scott'
 # ── NPE — Masked Autoregressive Flow via sbi SNPE ─────────────────────────────
 DENSITY_ESTIMATOR = 'maf'
 MAX_EPOCHS        = 1_000
-TRAIN_BATCH_SIZE  = 200
-STOP_AFTER_EPOCHS = 20
+TRAIN_BATCH_SIZE  = 512
+STOP_AFTER_EPOCHS = 50
 
 MAF_NUM_TRANSFORMS = 5
 MAF_HIDDEN_FEATURES = 50

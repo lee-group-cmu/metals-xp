@@ -4,8 +4,8 @@
 
 
 # ── Run identity ──────────────────────────────────────────────────────────────
-RUN_NAME = 'no_selection_bias_brier_v9'
-RUN_DIR  = 'data/runs/no_selection_bias_brier_v9'
+RUN_NAME = 'no_selection_bias_weighted_v14_3PARAMS_downsampled'
+RUN_DIR  = 'data/runs/no_selection_bias_weighted_v14_3PARAMS_downsampled'
 
 # Bias Setting
 BIAS_SETTING = 'good'
@@ -30,8 +30,8 @@ CALIB_FRAC = 0.35
 DIAG_FRAC  = 0.05
 
 # ── Quick-test subsampling ────────────────────────────────────────────────────
-SUBSAMPLE = False
-SUB_PROP  = 0.15
+SUBSAMPLE = True
+SUB_PROP  = 0.5
 
 # ── Prior ─────────────────────────────────────────────────────────────────────
 USE_EMPIRICAL_PRIOR       = True
@@ -40,24 +40,24 @@ EMPIRICAL_PRIOR_BANDWIDTH = 'scott'
 # ── NPE — Masked Autoregressive Flow via sbi SNPE ─────────────────────────────
 DENSITY_ESTIMATOR = 'maf'
 MAX_EPOCHS        = 1_000
-TRAIN_BATCH_SIZE  = 200
-STOP_AFTER_EPOCHS = 20
+TRAIN_BATCH_SIZE  = 256
+STOP_AFTER_EPOCHS = 50
 
 MAF_NUM_TRANSFORMS = 5
 MAF_HIDDEN_FEATURES = 50
 
 # ── Calibration — sigmoid CDF + Gaussian-weighted pinball loss ────────────────
 CONFIDENCE_LEVEL = 0.90
-LOSS_FUNCTION = 'brier'
+LOSS_FUNCTION = 'pinball'
 CALIB_BANDWIDTH  = 0.15
 CALIB_HIDDEN_DIM = 64
 CALIB_N_HIDDEN   = 2
 CALIB_ACTIVATION = 'tanh'
 CALIB_N_ALPHA    = 10_000
-CALIB_EPOCHS     = 2000
+CALIB_EPOCHS     = 10_2000
 CALIB_LR         = 5e-4
 CALIB_BATCH_SIZE = 256
-CALIB_SMOOTH_REG = 0.005
+CALIB_SMOOTH_REG = 0.001
 
 CALIB_NORMALIZE_TS  = 'percentiles'
 CALIB_NORMALIZE_THETA = 'mean-std'
@@ -68,7 +68,7 @@ N_EVAL_GRID       = 250_000
 EVAL_GRID_BUFFER  = 0.01
 
 # ── Evaluation grid method ────────────────────────────────────────────────────
-EVAL_GRID_METHOD = 'delaunay'  # 'box_uniform' | 'delaunay' | 'alpha_shape'
+EVAL_GRID_METHOD = 'box_uniform'  # 'box_uniform' | 'delaunay' | 'alpha_shape'
 
 # box_uniform: uses EVAL_GRID_BUFFER (above) — no additional parameters
 
@@ -132,8 +132,8 @@ from lf2i.utils.other_methods import hpd_region
 #==================================================
 
 SPECTRA_COL = 'coeffs'
-FEATURES    = ['LOGG', 'TEFF', 'FE_H', 'ALPHA_M']
-PARAM_DIM   = 4
+FEATURES    = ['LOGG', 'TEFF', 'FE_H']#, 'ALPHA_M']
+PARAM_DIM   = 3#4
 
 RUN_META = dict(
     run_name=RUN_NAME,
@@ -310,19 +310,14 @@ log.info(
 if SUBSAMPLE:
     _rng = np.random.default_rng(SEED + 1)
 
-    def _sub(arr: np.ndarray) -> np.ndarray:
-        k = max(1, int(len(arr) * SUB_PROP))
-        return arr[_rng.choice(len(arr), size=k, replace=False)]
+    def _sub(X: np.ndarray, y: np.ndarray) -> tuple:
+        k = max(1, int(len(y) * SUB_PROP))
+        idx = _rng.choice(len(y), size=k, replace=False)
+        return X[idx], y[idx]
 
-    X_train_np, y_train_np = _sub(X_train_np), _sub(y_train_np)
-    X_calib_np, y_calib_np = _sub(X_calib_np), _sub(y_calib_np)
-    X_diag_np,  y_diag_np  = _sub(X_diag_np),  _sub(y_diag_np)
-    log.info(
-        f'  Subsampled {SUB_PROP:.0%}: '
-        f'train={len(y_train_np):,}  '
-        f'calib={len(y_calib_np):,}  '
-        f'diag={len(y_diag_np):,}'
-    )
+    X_train_np, y_train_np = _sub(X_train_np, y_train_np)
+    X_calib_np, y_calib_np = _sub(X_calib_np, y_calib_np)
+    X_diag_np,  y_diag_np  = _sub(X_diag_np,  y_diag_np)
 
 theta_train = torch.tensor(y_train_np, dtype=torch.float32)
 theta_calib = torch.tensor(y_calib_np, dtype=torch.float32)

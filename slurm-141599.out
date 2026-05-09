@@ -1,0 +1,138 @@
+========================================
+Job ID     : 141599
+Node       : n01
+GPUs       : 
+Start time : Sat May  9 03:35:03 PM EDT 2026
+Python     : /home/export/jdingram/.conda/envs/parametric-cd/bin/python
+========================================
+2026-05-09 15:35:12  ================================================================
+2026-05-09 15:35:12    XP NPE+LF2I pipeline  run=selection_bias_brier_v10  bias=pristine  device=cpu
+2026-05-09 15:35:12  ================================================================
+2026-05-09 15:35:12  ────────────────────────────────────────────────────────────────
+2026-05-09 15:35:12  STEP 1  Load catalog and apply quality tiers
+2026-05-09 15:35:21    Raw: 502,311
+2026-05-09 15:35:21    Good:     202,970  (40.4% of raw)
+2026-05-09 15:35:21    Pristine: 123,804  (61.0% of good)
+2026-05-09 15:35:22  ────────────────────────────────────────────────────────────────
+2026-05-09 15:35:22  STEP 2  Split  (bias_setting=pristine)
+2026-05-09 15:35:22    Train (pristine): 74,075  Calib (good): 71,040  Diag (good): 10,149
+2026-05-09 15:35:22    Prior: KDE (bandwidth='scott') on theta_train
+2026-05-09 15:35:22  ────────────────────────────────────────────────────────────────
+2026-05-09 15:35:22  STEP 3  Training NPE  estimator=maf  n=74,075  (bias=pristine)
+ Training neural network. Epochs trained: 1 Training neural network. Epochs trained: 2 Training neural network. Epochs trained: 3 Training neural network. Epochs trained: 4 Training neural network. Epochs trained: 5 Training neural network. Epochs trained: 6 Training neural network. Epochs trained: 7 Training neural network. Epochs trained: 8 Training neural network. Epochs trained: 9 Training neural network. Epochs trained: 10 Training neural network. Epochs trained: 11 Training neural network. Epochs trained: 12 Training neural network. Epochs trained: 13 Training neural network. Epochs trained: 14 Training neural network. Epochs trained: 15 Training neural network. Epochs trained: 16 Training neural network. Epochs trained: 17 Training neural network. Epochs trained: 18 Training neural network. Epochs trained: 19 Training neural network. Epochs trained: 20 Training neural network. Epochs trained: 21 Training neural network. Epochs trained: 22 Training neural network. Epochs trained: 23 Training neural network. Epochs trained: 24 Training neural network. Epochs trained: 25 Training neural network. Epochs trained: 26 Training neural network. Epochs trained: 27 Training neural network. Epochs trained: 28 Training neural network. Epochs trained: 29 Training neural network. Epochs trained: 30 Training neural network. Epochs trained: 31 Training neural network. Epochs trained: 32 Training neural network. Epochs trained: 33 Training neural network. Epochs trained: 34 Training neural network. Epochs trained: 35 Training neural network. Epochs trained: 36 Training neural network. Epochs trained: 37 Training neural network. Epochs trained: 38 Training neural network. Epochs trained: 39 Training neural network. Epochs trained: 40 Training neural network. Epochs trained: 41 Training neural network. Epochs trained: 42 Training neural network. Epochs trained: 43 Training neural network. Epochs trained: 44 Training neural network. Epochs trained: 45 Training neural network. Epochs trained: 46 Training neural network. Epochs trained: 47 Training neural network. Epochs trained: 48 Training neural network. Epochs trained: 49 Training neural network. Epochs trained: 50 Training neural network. Epochs trained: 51 Training neural network. Epochs trained: 52 Training neural network. Epochs trained: 53 Training neural network. Epochs trained: 54 Training neural network. Epochs trained: 55 Training neural network. Epochs trained: 56 Training neural network. Epochs trained: 57 Training neural network. Epochs trained: 58 Training neural network. Epochs trained: 59 Training neural network. Epochs trained: 60 Training neural network. Epochs trained: 61 Training neural network. Epochs trained: 62 Training neural network. Epochs trained: 63 Training neural network. Epochs trained: 64 Training neural network. Epochs trained: 65 Training neural network. Epochs trained: 66 Training neural network. Epochs trained: 67 Training neural network. Epochs trained: 68 Training neural network. Epochs trained: 69 Training neural network. Epochs trained: 70 Training neural network. Epochs trained: 71 Training neural network. Epochs trained: 72 Training neural network. Epochs trained: 73 Training neural network. Epochs trained: 74 Training neural network. Epochs trained: 75 Training neural network. Epochs trained: 76 Training neural network. Epochs trained: 77 Training neural network. Epochs trained: 78 Training neural network. Epochs trained: 79 Training neural network. Epochs trained: 80 Training neural network. Epochs trained: 81 Training neural network. Epochs trained: 82 Training neural network. Epochs trained: 83 Training neural network. Epochs trained: 84 Training neural network. Epochs trained: 85 Training neural network. Epochs trained: 86 Training neural network. Epochs trained: 87 Training neural network. Epochs trained: 88 Training neural network. Epochs trained: 89 Training neural network. Epochs trained: 90 Training neural network. Epochs trained: 91 Training neural network. Epochs trained: 92 Training neural network. Epochs trained: 93 Training neural network. Epochs trained: 94 Training neural network. Epochs trained: 95 Training neural network. Epochs trained: 96 Training neural network. Epochs trained: 97 Training neural network. Epochs trained: 98 Training neural network. Epochs trained: 99 Training neural network. Epochs trained: 100 Training neural network. Epochs trained: 101 Training neural network. Epochs trained: 102 Training neural network. Epochs trained: 103 Training neural network. Epochs trained: 104 Training neural network. Epochs trained: 105 Training neural network. Epochs trained: 106 Training neural network. Epochs trained: 107 Training neural network. Epochs trained: 108 Training neural network. Epochs trained: 109 Training neural network. Epochs trained: 110 Training neural network. Epochs trained: 111 Training neural network. Epochs trained: 112 Training neural network. Epochs trained: 113 Training neural network. Epochs trained: 114 Training neural network. Epochs trained: 115 Training neural network. Epochs trained: 116 Training neural network. Epochs trained: 117 Training neural network. Epochs trained: 118 Training neural network. Epochs trained: 119 Neural network successfully converged after 119 epochs.
+        -------------------------
+        ||||| ROUND 1 STATS |||||:
+        -------------------------
+        Epochs trained: 119
+        Best validation performance: 0.2446
+        -------------------------
+        
+2026-05-09 15:43:49    Done  (508s)
+2026-05-09 15:43:50    Checkpoint saved → data/runs/selection_bias_brier_v10/selection_bias_brier_v10_npe.pkl  (0.2s)
+2026-05-09 15:43:50  ────────────────────────────────────────────────────────────────
+2026-05-09 15:43:50  STEP 4  Calibrating  n=71,040  (pool=good)
+2026-05-09 15:43:50    Evaluating calibration test statistics...
+2026-05-09 18:06:55    ts_calib: min=-1756.52  max=6.33  (8585s)
+2026-05-09 18:06:55    Fitting ParametricCDFEstimator...  normalize_ts='percentiles', normalize_theta='mean-std'
+Epoch  100/2000  |  loss: 0.09562
+Epoch  200/2000  |  loss: 0.09327
+Epoch  300/2000  |  loss: 0.09110
+Epoch  400/2000  |  loss: 0.08939
+Epoch  500/2000  |  loss: 0.08775
+Epoch  600/2000  |  loss: 0.08794
+Epoch  700/2000  |  loss: 0.08676
+Epoch  800/2000  |  loss: 0.08671
+Epoch  900/2000  |  loss: 0.08665
+Epoch 1000/2000  |  loss: 0.08672
+Epoch 1100/2000  |  loss: 0.08623
+Epoch 1200/2000  |  loss: 0.08572
+Epoch 1300/2000  |  loss: 0.08568
+Epoch 1400/2000  |  loss: 0.08557
+Epoch 1500/2000  |  loss: 0.08541
+Epoch 1600/2000  |  loss: 0.08526
+Epoch 1700/2000  |  loss: 0.08513
+Epoch 1800/2000  |  loss: 0.08504
+Epoch 1900/2000  |  loss: 0.08502
+Epoch 2000/2000  |  loss: 0.08492
+2026-05-09 18:52:27    Done  (2732s)
+2026-05-09 18:52:27    Checkpoint saved → data/runs/selection_bias_brier_v10/selection_bias_brier_v10_calib.pkl  (0.1s)
+2026-05-09 18:52:27  ────────────────────────────────────────────────────────────────
+2026-05-09 18:52:27  STEP 5  Inference on 20 held-out good-quality stars
+2026-05-09 18:52:27    Building evaluation grid  method='delaunay'  n=250,000
+2026-05-09 18:52:29    Delaunay grid: 3.1% acceptance  (61,669 / 2,000,000 candidates)
+2026-05-09 18:52:29    Only 61,669 inside Delaunay hull (need 250,000); increase DELAUNAY_OVERSAMPLE.
+2026-05-09 18:52:29    Evaluation grid: (61669, 4)
+2026-05-09 18:52:29      LOGG: [-0.056, 4.604]
+2026-05-09 18:52:29      TEFF: [3357.554, 6366.181]
+2026-05-09 18:52:29      FE_H: [-1.931, 0.758]
+2026-05-09 18:52:29      ALPHA_M: [-0.139, 0.418]
+2026-05-09 18:52:29    Computing LF2I confidence regions...
+
+Calibration already complete
+
+Constructing confidence regions ...
+
+Computing p-values...
+
+Creating set 0...
+2026-05-09 18:52:40    LF2I done  (12s)
+2026-05-09 18:52:40      Star  1: 12,433 / 250,000 accepted
+2026-05-09 18:52:40      Star  2: 898 / 250,000 accepted
+2026-05-09 18:52:40      Star  3: 18,226 / 250,000 accepted
+2026-05-09 18:52:40      Star  4: 38,887 / 250,000 accepted
+2026-05-09 18:52:40      Star  5: 2,288 / 250,000 accepted
+2026-05-09 18:52:40      Star  6: 9,195 / 250,000 accepted
+2026-05-09 18:52:40      Star  7: 5,201 / 250,000 accepted
+2026-05-09 18:52:40      Star  8: 27,171 / 250,000 accepted
+2026-05-09 18:52:40      Star  9: 23,739 / 250,000 accepted
+2026-05-09 18:52:40      Star 10: 25,092 / 250,000 accepted
+2026-05-09 18:52:40      Star 11: 1,625 / 250,000 accepted
+2026-05-09 18:52:40      Star 12: 6,916 / 250,000 accepted
+2026-05-09 18:52:40      Star 13: 31,250 / 250,000 accepted
+2026-05-09 18:52:40      Star 14: 12,472 / 250,000 accepted
+2026-05-09 18:52:40      Star 15: 21,512 / 250,000 accepted
+2026-05-09 18:52:40      Star 16: 1,196 / 250,000 accepted
+2026-05-09 18:52:40      Star 17: 8,809 / 250,000 accepted
+2026-05-09 18:52:40      Star 18: 31,619 / 250,000 accepted
+2026-05-09 18:52:40      Star 19: 1,394 / 250,000 accepted
+2026-05-09 18:52:40      Star 20: 177 / 250,000 accepted
+2026-05-09 18:52:40    Computing HPD credible regions...
+2026-05-09 18:52:41      Star  1: size=72  achieved=0.900
+2026-05-09 18:52:41      Star  2: size=6  achieved=0.894
+2026-05-09 18:52:41      Star  3: size=41  achieved=0.900
+2026-05-09 18:52:41      Star  4: size=1,877  achieved=0.900
+2026-05-09 18:52:41      Star  5: size=15  achieved=0.895
+2026-05-09 18:52:41      Star  6: size=38  achieved=0.899
+2026-05-09 18:52:42      Star  7: size=24  achieved=0.900
+2026-05-09 18:52:42      Star  8: size=4,335  achieved=0.900
+2026-05-09 18:52:42      Star  9: size=119  achieved=0.900
+2026-05-09 18:52:42      Star 10: size=407  achieved=0.900
+2026-05-09 18:52:42      Star 11: size=7  achieved=0.906
+2026-05-09 18:52:42      Star 12: size=4  achieved=0.897
+2026-05-09 18:52:42      Star 13: size=1,190  achieved=0.900
+2026-05-09 18:52:43      Star 14: size=71  achieved=0.900
+2026-05-09 18:52:43      Star 15: size=112  achieved=0.900
+2026-05-09 18:52:43      Star 16: size=6  achieved=0.900
+2026-05-09 18:52:43      Star 17: size=33  achieved=0.900
+2026-05-09 18:52:43      Star 18: size=241  achieved=0.900
+2026-05-09 18:52:43      Star 19: size=2  achieved=0.895
+2026-05-09 18:52:43      Star 20: size=2  achieved=0.919
+2026-05-09 18:52:43    HPD done  (3s)
+2026-05-09 18:52:43    Evaluating test statistics at true labels...
+2026-05-09 18:52:50    Checkpoint saved → data/runs/selection_bias_brier_v10/selection_bias_brier_v10_inference.pkl  (0.0s)
+2026-05-09 18:52:50  ────────────────────────────────────────────────────────────────
+2026-05-09 18:52:50  STEP 6  Coverage diagnostics  n_eval=5,000  (pool=good)
+2026-05-09 18:54:58    Mean coverage: 0.868  (nominal: 0.900)  (128s)
+2026-05-09 18:54:58    Checkpoint saved → data/runs/selection_bias_brier_v10/selection_bias_brier_v10_diag.pkl  (0.0s)
+2026-05-09 18:54:58  ────────────────────────────────────────────────────────────────
+2026-05-09 18:54:58  Pipeline complete.
+2026-05-09 18:54:58    Run directory : /home/export/jdingram/main/metals-xp/data/runs/selection_bias_brier_v10
+2026-05-09 18:54:58    bias_setting  : pristine
+2026-05-09 18:54:58    npe           : data/runs/selection_bias_brier_v10/selection_bias_brier_v10_npe.pkl
+2026-05-09 18:54:58    calib         : data/runs/selection_bias_brier_v10/selection_bias_brier_v10_calib.pkl
+2026-05-09 18:54:58    inference     : data/runs/selection_bias_brier_v10/selection_bias_brier_v10_inference.pkl
+2026-05-09 18:54:58    diag          : data/runs/selection_bias_brier_v10/selection_bias_brier_v10_diag.pkl
+2026-05-09 18:54:58  ================================================================
+========================================
+End time : Sat May  9 06:55:02 PM EDT 2026
+========================================
