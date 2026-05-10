@@ -4,8 +4,8 @@
 
 
 # ── Run identity ──────────────────────────────────────────────────────────────
-RUN_NAME = 'selection_bias_brier_v10'
-RUN_DIR  = 'data/runs/selection_bias_brier_v10'
+RUN_NAME = 'selection_bias_weighted_v18_3PARAMS'
+RUN_DIR  = 'data/runs/selection_bias_weighted_v18_3PARAMS'
 
 # Bias Setting
 BIAS_SETTING = 'pristine'
@@ -31,7 +31,7 @@ DIAG_FRAC  = 0.05
 
 # ── Quick-test subsampling ────────────────────────────────────────────────────
 SUBSAMPLE = False
-SUB_PROP  = 0.15
+SUB_PROP  = 0.35
 
 # ── Prior ─────────────────────────────────────────────────────────────────────
 USE_EMPIRICAL_PRIOR       = True
@@ -40,7 +40,7 @@ EMPIRICAL_PRIOR_BANDWIDTH = 'scott'
 # ── NPE — Masked Autoregressive Flow via sbi SNPE ─────────────────────────────
 DENSITY_ESTIMATOR = 'maf'
 MAX_EPOCHS        = 1_000
-TRAIN_BATCH_SIZE  = 512
+TRAIN_BATCH_SIZE  = 256
 STOP_AFTER_EPOCHS = 50
 
 MAF_NUM_TRANSFORMS = 5
@@ -48,16 +48,17 @@ MAF_HIDDEN_FEATURES = 50
 
 # ── Calibration — sigmoid CDF + Gaussian-weighted pinball loss ────────────────
 CONFIDENCE_LEVEL = 0.90
-LOSS_FUNCTION = 'brier'
-CALIB_BANDWIDTH  = 0.15
-CALIB_HIDDEN_DIM = 64
+LOSS_FUNCTION = 'pinball'
+WEIGHT_FUNCTION = 'gaussian'
+CALIB_BANDWIDTH  = 0.0075
+CALIB_HIDDEN_DIM = 128
 CALIB_N_HIDDEN   = 2
 CALIB_ACTIVATION = 'tanh'
-CALIB_N_ALPHA    = 10_000
-CALIB_EPOCHS     = 2000
+CALIB_N_ALPHA    = 20_000
+CALIB_EPOCHS     = 10_000
 CALIB_LR         = 5e-4
-CALIB_BATCH_SIZE = 256
-CALIB_SMOOTH_REG = 0.005
+CALIB_BATCH_SIZE = 512
+CALIB_SMOOTH_REG = 0.000001
 
 CALIB_NORMALIZE_TS  = 'percentiles'
 CALIB_NORMALIZE_THETA = 'mean-std'
@@ -82,7 +83,7 @@ ALPHA_SHAPE_HULL_SIZE = 5_000  # max points from y_good used to compute the alph
 ALPHA_SHAPE_MAX_TRIES = 100    # max attempts = N_EVAL_GRID × ALPHA_SHAPE_MAX_TRIES
 
 # ── Coverage diagnostics ──────────────────────────────────────────────────────
-N_DIAG_EVAL = 5_000
+N_DIAG_EVAL = 10_000
 
 # ── Reproducibility ────────────────────────────────────────────────────────────
 SEED = 42
@@ -132,8 +133,10 @@ from lf2i.utils.other_methods import hpd_region
 #==================================================
 
 SPECTRA_COL = 'coeffs'
-FEATURES    = ['LOGG', 'TEFF', 'FE_H', 'ALPHA_M']
-PARAM_DIM   = 4
+# FEATURES    = ['LOGG', 'TEFF', 'FE_H', 'ALPHA_M']
+# PARAM_DIM   = 4
+FEATURES    = ['LOGG', 'TEFF', 'FE_H']
+PARAM_DIM   = 3
 
 RUN_META = dict(
     run_name=RUN_NAME,
@@ -318,6 +321,12 @@ if SUBSAMPLE:
     X_train_np, y_train_np = _sub(X_train_np, y_train_np)
     X_calib_np, y_calib_np = _sub(X_calib_np, y_calib_np)
     X_diag_np,  y_diag_np  = _sub(X_diag_np,  y_diag_np)
+    log.info(
+        f'  Subsampled {SUB_PROP:.0%}: '
+        f'train={len(y_train_np):,}  '
+        f'calib={len(y_calib_np):,}  '
+        f'diag={len(y_diag_np):,}'
+    )
 
 theta_train = torch.tensor(y_train_np, dtype=torch.float32)
 theta_calib = torch.tensor(y_calib_np, dtype=torch.float32)
@@ -431,7 +440,7 @@ else:
         acceptance_region='right',
         cdf_model='sigmoid',
         loss=LOSS_FUNCTION,
-        weight_fn='gaussian',
+        weight_fn=WEIGHT_FUNCTION,
         center=1.0 - CONFIDENCE_LEVEL,
         bandwidth=CALIB_BANDWIDTH,
         hidden_dim=CALIB_HIDDEN_DIM,
