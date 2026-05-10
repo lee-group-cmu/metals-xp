@@ -4,8 +4,8 @@
 
 
 # ── Run identity ──────────────────────────────────────────────────────────────
-RUN_NAME = 'no_selection_bias_weighted_v18_3PARAMS'
-RUN_DIR  = 'data/runs/no_selection_bias_weighted_v18_3PARAMS'
+RUN_NAME = 'no_selection_bias_weighted_v20_3PARAMS_DOWNSAMPLED'
+RUN_DIR  = 'data/runs/no_selection_bias_weighted_v20_3PARAMS_DOWNSAMPLED'
 
 # Bias Setting
 BIAS_SETTING = 'good'
@@ -30,8 +30,8 @@ CALIB_FRAC = 0.35
 DIAG_FRAC  = 0.05
 
 # ── Quick-test subsampling ────────────────────────────────────────────────────
-SUBSAMPLE = False
-SUB_PROP  = 0.35
+SUBSAMPLE = True
+SUB_PROP  = 0.5
 
 # ── Prior ─────────────────────────────────────────────────────────────────────
 USE_EMPIRICAL_PRIOR       = True
@@ -41,7 +41,7 @@ EMPIRICAL_PRIOR_BANDWIDTH = 'scott'
 DENSITY_ESTIMATOR = 'maf'
 MAX_EPOCHS        = 1_000
 TRAIN_BATCH_SIZE  = 256
-STOP_AFTER_EPOCHS = 50
+STOP_AFTER_EPOCHS = 20
 
 MAF_NUM_TRANSFORMS = 5
 MAF_HIDDEN_FEATURES = 50
@@ -50,15 +50,15 @@ MAF_HIDDEN_FEATURES = 50
 CONFIDENCE_LEVEL = 0.90
 LOSS_FUNCTION = 'pinball'
 WEIGHT_FUNCTION = 'gaussian'
-CALIB_BANDWIDTH  = 0.0075
+CALIB_BANDWIDTH  = 0.012
 CALIB_HIDDEN_DIM = 128
 CALIB_N_HIDDEN   = 2
 CALIB_ACTIVATION = 'tanh'
-CALIB_N_ALPHA    = 20_000
-CALIB_EPOCHS     = 10_000
+CALIB_N_ALPHA    = 8_000
+CALIB_EPOCHS     = 1_000
 CALIB_LR         = 5e-4
 CALIB_BATCH_SIZE = 512
-CALIB_SMOOTH_REG = 0.000001
+CALIB_SMOOTH_REG = 0.0005
 
 CALIB_NORMALIZE_TS  = 'percentiles'
 CALIB_NORMALIZE_THETA = 'mean-std'
@@ -69,13 +69,13 @@ N_EVAL_GRID       = 250_000
 EVAL_GRID_BUFFER  = 0.01
 
 # ── Evaluation grid method ────────────────────────────────────────────────────
-EVAL_GRID_METHOD = 'delaunay'  # 'box_uniform' | 'delaunay' | 'alpha_shape'
+EVAL_GRID_METHOD = 'box_uniform'  # 'box_uniform' | 'delaunay' | 'alpha_shape'
 
 # box_uniform: uses EVAL_GRID_BUFFER (above) — no additional parameters
 
 # delaunay
-DELAUNAY_HULL_SIZE  = 5_000  # max points from y_good used for Delaunay triangulation
-DELAUNAY_OVERSAMPLE = 8      # candidate multiplier to ensure enough accepted points
+DELAUNAY_HULL_SIZE  = 10_000  # max points from y_good used for Delaunay triangulation
+DELAUNAY_OVERSAMPLE = 15      # candidate multiplier to ensure enough accepted points
 
 # alpha_shape
 ALPHA_SHAPE_ALPHA     = 0.01   # alpha parameter (smaller → tighter concave hull)
@@ -83,7 +83,7 @@ ALPHA_SHAPE_HULL_SIZE = 5_000  # max points from y_good used to compute the alph
 ALPHA_SHAPE_MAX_TRIES = 100    # max attempts = N_EVAL_GRID × ALPHA_SHAPE_MAX_TRIES
 
 # ── Coverage diagnostics ──────────────────────────────────────────────────────
-N_DIAG_EVAL = 10_000
+N_DIAG_EVAL = 20_000
 
 # ── Reproducibility ────────────────────────────────────────────────────────────
 SEED = 42
