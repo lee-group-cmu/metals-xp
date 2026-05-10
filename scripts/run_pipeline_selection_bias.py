@@ -310,19 +310,14 @@ log.info(
 if SUBSAMPLE:
     _rng = np.random.default_rng(SEED + 1)
 
-    def _sub(arr: np.ndarray) -> np.ndarray:
-        k = max(1, int(len(arr) * SUB_PROP))
-        return arr[_rng.choice(len(arr), size=k, replace=False)]
+    def _sub(X: np.ndarray, y: np.ndarray) -> tuple:
+        k = max(1, int(len(y) * SUB_PROP))
+        idx = _rng.choice(len(y), size=k, replace=False)
+        return X[idx], y[idx]
 
-    X_train_np, y_train_np = _sub(X_train_np), _sub(y_train_np)
-    X_calib_np, y_calib_np = _sub(X_calib_np), _sub(y_calib_np)
-    X_diag_np,  y_diag_np  = _sub(X_diag_np),  _sub(y_diag_np)
-    log.info(
-        f'  Subsampled {SUB_PROP:.0%}: '
-        f'train={len(y_train_np):,}  '
-        f'calib={len(y_calib_np):,}  '
-        f'diag={len(y_diag_np):,}'
-    )
+    X_train_np, y_train_np = _sub(X_train_np, y_train_np)
+    X_calib_np, y_calib_np = _sub(X_calib_np, y_calib_np)
+    X_diag_np,  y_diag_np  = _sub(X_diag_np,  y_diag_np)
 
 theta_train = torch.tensor(y_train_np, dtype=torch.float32)
 theta_calib = torch.tensor(y_calib_np, dtype=torch.float32)
