@@ -4,8 +4,8 @@
 
 
 # ── Run identity ──────────────────────────────────────────────────────────────
-RUN_NAME = 'selection_bias_weighted_v20_3PARAMS_DOWNSAMPLED'
-RUN_DIR  = 'data/runs/selection_bias_weighted_v20_3PARAMS_DOWNSAMPLED'
+RUN_NAME = 'selection_bias_weighted_v20_3PARAMS'
+RUN_DIR  = 'data/runs/selection_bias_weighted_v20_3PARAMS'
 
 # Bias Setting
 BIAS_SETTING = 'pristine'
@@ -30,7 +30,7 @@ CALIB_FRAC = 0.35
 DIAG_FRAC  = 0.05
 
 # ── Quick-test subsampling ────────────────────────────────────────────────────
-SUBSAMPLE = True
+SUBSAMPLE = False
 SUB_PROP  = 0.5
 
 # ── Prior ─────────────────────────────────────────────────────────────────────
@@ -50,7 +50,7 @@ MAF_HIDDEN_FEATURES = 50
 CONFIDENCE_LEVEL = 0.90
 LOSS_FUNCTION = 'pinball'
 WEIGHT_FUNCTION = 'gaussian'
-CALIB_BANDWIDTH  = 0.012
+CALIB_BANDWIDTH  = 0.01
 CALIB_HIDDEN_DIM = 128
 CALIB_N_HIDDEN   = 2
 CALIB_ACTIVATION = 'tanh'

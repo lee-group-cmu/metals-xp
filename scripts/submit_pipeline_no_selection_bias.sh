@@ -13,8 +13,8 @@
 #SBATCH --gres=gpu:0
 
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=16
-#SBATCH --mem-per-cpu=4G
+#SBATCH --cpus-per-task=32
+#SBATCH --mem-per-cpu=2G
 
 #SBATCH --time=48:00:00
 
