@@ -4,8 +4,8 @@
 
 
 # ── Run identity ──────────────────────────────────────────────────────────────
-RUN_NAME = 'selection_bias_weighted_v20_3PARAMS'
-RUN_DIR  = 'data/runs/selection_bias_weighted_v20_3PARAMS'
+RUN_NAME = 'selection_bias_weighted_v21_3PARAMS'
+RUN_DIR  = 'data/runs/selection_bias_weighted_v21_3PARAMS'
 
 # Bias Setting
 BIAS_SETTING = 'pristine'
@@ -25,9 +25,9 @@ PRISTINE_LOGG_ERR = 0.1
 PRISTINE_MH_ERR   = 0.05
 
 # ── Split fractions — applied to the GOOD-quality pool ───────────────────────
-TRAIN_FRAC = 0.60
-CALIB_FRAC = 0.35
-DIAG_FRAC  = 0.05
+TRAIN_FRAC = 0.50
+CALIB_FRAC = 0.2
+DIAG_FRAC  = 0.3
 
 # ── Quick-test subsampling ────────────────────────────────────────────────────
 SUBSAMPLE = False
@@ -83,7 +83,7 @@ ALPHA_SHAPE_HULL_SIZE = 5_000  # max points from y_good used to compute the alph
 ALPHA_SHAPE_MAX_TRIES = 100    # max attempts = N_EVAL_GRID × ALPHA_SHAPE_MAX_TRIES
 
 # ── Coverage diagnostics ──────────────────────────────────────────────────────
-N_DIAG_EVAL = 20_000
+N_DIAG_EVAL = 100_000
 
 # ── Reproducibility ────────────────────────────────────────────────────────────
 SEED = 42

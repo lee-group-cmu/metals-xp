@@ -34,3 +34,133 @@ Python     : /home/export/jdingram/.conda/envs/parametric-cd/bin/python
 2026-05-10 00:40:07    Evaluating calibration test statistics...
 2026-05-10 02:28:51    ts_calib: min=-378.89  max=2.03  (6524s)
 2026-05-10 02:28:51    Fitting ParametricCDFEstimator...  normalize_ts='percentiles', normalize_theta='mean-std'
+Epoch  100/5000  |  loss: 0.01127
+Epoch  200/5000  |  loss: 0.01108
+Epoch  300/5000  |  loss: 0.01094
+Epoch  400/5000  |  loss: 0.01081
+Epoch  500/5000  |  loss: 0.01084
+Epoch  600/5000  |  loss: 0.01075
+Epoch  700/5000  |  loss: 0.01074
+Epoch  800/5000  |  loss: 0.01079
+Epoch  900/5000  |  loss: 0.01069
+Epoch 1000/5000  |  loss: 0.01072
+Epoch 1100/5000  |  loss: 0.01068
+Epoch 1200/5000  |  loss: 0.01064
+Epoch 1300/5000  |  loss: 0.01062
+Epoch 1400/5000  |  loss: 0.01064
+Epoch 1500/5000  |  loss: 0.01062
+Epoch 1600/5000  |  loss: 0.01061
+Epoch 1700/5000  |  loss: 0.01062
+Epoch 1800/5000  |  loss: 0.01060
+Epoch 1900/5000  |  loss: 0.01059
+Epoch 2000/5000  |  loss: 0.01059
+Epoch 2100/5000  |  loss: 0.01059
+Epoch 2200/5000  |  loss: 0.01059
+Epoch 2300/5000  |  loss: 0.01058
+Epoch 2400/5000  |  loss: 0.01058
+Epoch 2500/5000  |  loss: 0.01057
+Epoch 2600/5000  |  loss: 0.01059
+Epoch 2700/5000  |  loss: 0.01056
+Epoch 2800/5000  |  loss: 0.01057
+Epoch 2900/5000  |  loss: 0.01055
+Epoch 3000/5000  |  loss: 0.01052
+Epoch 3100/5000  |  loss: 0.01053
+Epoch 3200/5000  |  loss: 0.01051
+Epoch 3300/5000  |  loss: 0.01051
+Epoch 3400/5000  |  loss: 0.01051
+Epoch 3500/5000  |  loss: 0.01050
+Epoch 3600/5000  |  loss: 0.01050
+Epoch 3700/5000  |  loss: 0.01048
+Epoch 3800/5000  |  loss: 0.01048
+Epoch 3900/5000  |  loss: 0.01049
+Epoch 4000/5000  |  loss: 0.01047
+Epoch 4100/5000  |  loss: 0.01047
+Epoch 4200/5000  |  loss: 0.01047
+Epoch 4300/5000  |  loss: 0.01046
+Epoch 4400/5000  |  loss: 0.01046
+Epoch 4500/5000  |  loss: 0.01046
+Epoch 4600/5000  |  loss: 0.01046
+Epoch 4700/5000  |  loss: 0.01046
+Epoch 4800/5000  |  loss: 0.01045
+Epoch 4900/5000  |  loss: 0.01046
+Epoch 5000/5000  |  loss: 0.01045
+2026-05-11 10:33:18    Done  (115467s)
+2026-05-11 10:33:18    Checkpoint saved → data/runs/no_selection_bias_weighted_v18_3PARAMS/no_selection_bias_weighted_v18_3PARAMS_calib.pkl  (0.1s)
+2026-05-11 10:33:18  ────────────────────────────────────────────────────────────────
+2026-05-11 10:33:18  STEP 5  Inference on 20 held-out good-quality stars
+2026-05-11 10:33:18    Building evaluation grid  method='delaunay'  n=250,000
+2026-05-11 10:33:23    Delaunay grid: 13.2% acceptance  (495,610 / 3,750,000 candidates)
+2026-05-11 10:33:23    Evaluation grid: (250000, 3)
+2026-05-11 10:33:23      LOGG: [-0.138, 4.684]
+2026-05-11 10:33:23      TEFF: [3328.155, 6423.630]
+2026-05-11 10:33:23      FE_H: [-1.953, 0.828]
+2026-05-11 10:33:23    Computing LF2I confidence regions...
+
+Calibration already complete
+
+Constructing confidence regions ...
+
+Computing p-values...
+
+Creating set 0...
+2026-05-11 10:33:39    LF2I done  (16s)
+2026-05-11 10:33:39      Star  1: 31,897 / 250,000 accepted
+2026-05-11 10:33:39      Star  2: 239 / 250,000 accepted
+2026-05-11 10:33:39      Star  3: 13,575 / 250,000 accepted
+2026-05-11 10:33:39      Star  4: 95,607 / 250,000 accepted
+2026-05-11 10:33:39      Star  5: 2,839 / 250,000 accepted
+2026-05-11 10:33:39      Star  6: 15,588 / 250,000 accepted
+2026-05-11 10:33:39      Star  7: 20,994 / 250,000 accepted
+2026-05-11 10:33:39      Star  8: 19,957 / 250,000 accepted
+2026-05-11 10:33:39      Star  9: 28,480 / 250,000 accepted
+2026-05-11 10:33:39      Star 10: 4,246 / 250,000 accepted
+2026-05-11 10:33:39      Star 11: 773 / 250,000 accepted
+2026-05-11 10:33:39      Star 12: 4,821 / 250,000 accepted
+2026-05-11 10:33:39      Star 13: 62,372 / 250,000 accepted
+2026-05-11 10:33:39      Star 14: 33,990 / 250,000 accepted
+2026-05-11 10:33:39      Star 15: 17,553 / 250,000 accepted
+2026-05-11 10:33:39      Star 16: 6,871 / 250,000 accepted
+2026-05-11 10:33:39      Star 17: 834 / 250,000 accepted
+2026-05-11 10:33:39      Star 18: 5,724 / 250,000 accepted
+2026-05-11 10:33:39      Star 19: 3,337 / 250,000 accepted
+2026-05-11 10:33:39      Star 20: 7,041 / 250,000 accepted
+2026-05-11 10:33:39    Computing HPD credible regions...
+2026-05-11 10:33:40      Star  1: size=1,077  achieved=0.900
+2026-05-11 10:33:41      Star  2: size=50  achieved=0.899
+2026-05-11 10:33:42      Star  3: size=2,091  achieved=0.900
+2026-05-11 10:33:42      Star  4: size=16,532  achieved=0.900
+2026-05-11 10:33:43      Star  5: size=123  achieved=0.899
+2026-05-11 10:33:44      Star  6: size=411  achieved=0.900
+2026-05-11 10:33:44      Star  7: size=1,280  achieved=0.900
+2026-05-11 10:33:45      Star  8: size=243  achieved=0.900
+2026-05-11 10:33:46      Star  9: size=1,698  achieved=0.900
+2026-05-11 10:33:46      Star 10: size=798  achieved=0.900
+2026-05-11 10:33:47      Star 11: size=151  achieved=0.900
+2026-05-11 10:33:48      Star 12: size=56  achieved=0.901
+2026-05-11 10:33:48      Star 13: size=7,136  achieved=0.900
+2026-05-11 10:33:49      Star 14: size=1,163  achieved=0.900
+2026-05-11 10:33:50      Star 15: size=950  achieved=0.900
+2026-05-11 10:33:50      Star 16: size=115  achieved=0.901
+2026-05-11 10:33:51      Star 17: size=229  achieved=0.900
+2026-05-11 10:33:52      Star 18: size=587  achieved=0.900
+2026-05-11 10:33:52      Star 19: size=70  achieved=0.899
+2026-05-11 10:33:53      Star 20: size=47  achieved=0.902
+2026-05-11 10:33:53    HPD done  (14s)
+2026-05-11 10:33:53    Evaluating test statistics at true labels...
+2026-05-11 10:33:59    Checkpoint saved → data/runs/no_selection_bias_weighted_v18_3PARAMS/no_selection_bias_weighted_v18_3PARAMS_inference.pkl  (0.0s)
+2026-05-11 10:33:59  ────────────────────────────────────────────────────────────────
+2026-05-11 10:33:59  STEP 6  Coverage diagnostics  n_eval=20,000  (pool=good)
+2026-05-11 10:38:56    Mean coverage: 0.909  (nominal: 0.900)  (297s)
+2026-05-11 10:38:56    Checkpoint saved → data/runs/no_selection_bias_weighted_v18_3PARAMS/no_selection_bias_weighted_v18_3PARAMS_diag.pkl  (0.0s)
+2026-05-11 10:38:56  ────────────────────────────────────────────────────────────────
+2026-05-11 10:38:56  Pipeline complete.
+2026-05-11 10:38:56    Run directory : /home/export/jdingram/main/metals-xp/data/runs/no_selection_bias_weighted_v18_3PARAMS
+2026-05-11 10:38:56    bias_setting  : good
+2026-05-11 10:38:56    npe           : data/runs/no_selection_bias_weighted_v18_3PARAMS/no_selection_bias_weighted_v18_3PARAMS_npe.pkl
+2026-05-11 10:38:56    calib         : data/runs/no_selection_bias_weighted_v18_3PARAMS/no_selection_bias_weighted_v18_3PARAMS_calib.pkl
+2026-05-11 10:38:56    inference     : data/runs/no_selection_bias_weighted_v18_3PARAMS/no_selection_bias_weighted_v18_3PARAMS_inference.pkl
+2026-05-11 10:38:56    diag          : data/runs/no_selection_bias_weighted_v18_3PARAMS/no_selection_bias_weighted_v18_3PARAMS_diag.pkl
+2026-05-11 10:38:56  ================================================================
+========================================
+End time : Mon May 11 10:39:00 AM EDT 2026
+========================================
