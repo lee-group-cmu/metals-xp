@@ -1,0 +1,195 @@
+========================================
+Job ID     : 151491
+Node       : n01
+Start time : Fri Jun 26 06:44:25 AM EDT 2026
+Python     : /home/export/jdingram/.conda/envs/parametric-cd/bin/python
+========================================
+2026-06-26 06:45:30  ================================================================
+2026-06-26 06:45:30    Andrae NPE+LF2I  run=andrae_split_v5_3PARAMS_0.68_weight  split=split  device=cpu
+2026-06-26 06:45:30  ================================================================
+2026-06-26 06:45:30  ────────────────────────────────────────────────────────────────
+2026-06-26 06:45:30  STEP 1  Load Andrae training set
+2026-06-26 06:45:34    Loaded 466,002 rows from data/training_set_complete.parquet
+2026-06-26 06:45:34    Input features: 153
+2026-06-26 06:45:34    Parameters    : ['LOGG', 'TEFF', 'M_H']
+2026-06-26 06:45:34    After dropna: 465,425 rows
+2026-06-26 06:45:34  ────────────────────────────────────────────────────────────────
+2026-06-26 06:45:34  STEP 2  Split  (split_setting=split)
+2026-06-26 06:45:34    Target stars held out: 21 (index 0 = Sun-like 4660210013529490176)
+2026-06-26 06:45:34    Train: 302,512  Calib: 116,351  Diag: 46,541  Targets: 21
+2026-06-26 06:45:35    Features z-scored using train-set mean/std
+2026-06-26 06:45:35    Prior: KDE (bandwidth='scott') on theta_train
+2026-06-26 06:45:36  ────────────────────────────────────────────────────────────────
+2026-06-26 06:45:36  STEP 3  Training NPE  estimator=maf  n=302,512  (split=split)
+ Training neural network. Epochs trained: 1 Training neural network. Epochs trained: 2 Training neural network. Epochs trained: 3 Training neural network. Epochs trained: 4 Training neural network. Epochs trained: 5 Training neural network. Epochs trained: 6 Training neural network. Epochs trained: 7 Training neural network. Epochs trained: 8 Training neural network. Epochs trained: 9 Training neural network. Epochs trained: 10 Training neural network. Epochs trained: 11 Training neural network. Epochs trained: 12 Training neural network. Epochs trained: 13 Training neural network. Epochs trained: 14 Training neural network. Epochs trained: 15 Training neural network. Epochs trained: 16 Training neural network. Epochs trained: 17 Training neural network. Epochs trained: 18 Training neural network. Epochs trained: 19 Training neural network. Epochs trained: 20 Training neural network. Epochs trained: 21 Training neural network. Epochs trained: 22 Training neural network. Epochs trained: 23 Training neural network. Epochs trained: 24 Training neural network. Epochs trained: 25 Training neural network. Epochs trained: 26 Training neural network. Epochs trained: 27 Training neural network. Epochs trained: 28 Training neural network. Epochs trained: 29 Training neural network. Epochs trained: 30 Training neural network. Epochs trained: 31 Training neural network. Epochs trained: 32 Training neural network. Epochs trained: 33 Training neural network. Epochs trained: 34 Training neural network. Epochs trained: 35 Training neural network. Epochs trained: 36 Training neural network. Epochs trained: 37 Training neural network. Epochs trained: 38 Training neural network. Epochs trained: 39 Training neural network. Epochs trained: 40 Training neural network. Epochs trained: 41 Training neural network. Epochs trained: 42 Training neural network. Epochs trained: 43 Training neural network. Epochs trained: 44 Training neural network. Epochs trained: 45 Training neural network. Epochs trained: 46 Training neural network. Epochs trained: 47 Training neural network. Epochs trained: 48 Training neural network. Epochs trained: 49 Training neural network. Epochs trained: 50 Training neural network. Epochs trained: 51 Training neural network. Epochs trained: 52 Training neural network. Epochs trained: 53 Training neural network. Epochs trained: 54 Training neural network. Epochs trained: 55 Training neural network. Epochs trained: 56 Training neural network. Epochs trained: 57 Training neural network. Epochs trained: 58 Training neural network. Epochs trained: 59 Training neural network. Epochs trained: 60 Training neural network. Epochs trained: 61 Training neural network. Epochs trained: 62 Training neural network. Epochs trained: 63 Training neural network. Epochs trained: 64 Training neural network. Epochs trained: 65 Training neural network. Epochs trained: 66 Training neural network. Epochs trained: 67 Training neural network. Epochs trained: 68 Training neural network. Epochs trained: 69 Training neural network. Epochs trained: 70 Training neural network. Epochs trained: 71 Training neural network. Epochs trained: 72 Training neural network. Epochs trained: 73 Training neural network. Epochs trained: 74 Training neural network. Epochs trained: 75 Training neural network. Epochs trained: 76 Training neural network. Epochs trained: 77 Training neural network. Epochs trained: 78 Training neural network. Epochs trained: 79 Training neural network. Epochs trained: 80 Training neural network. Epochs trained: 81 Training neural network. Epochs trained: 82 Training neural network. Epochs trained: 83 Training neural network. Epochs trained: 84 Training neural network. Epochs trained: 85 Training neural network. Epochs trained: 86 Training neural network. Epochs trained: 87 Training neural network. Epochs trained: 88 Training neural network. Epochs trained: 89 Training neural network. Epochs trained: 90 Training neural network. Epochs trained: 91 Training neural network. Epochs trained: 92 Training neural network. Epochs trained: 93 Training neural network. Epochs trained: 94 Training neural network. Epochs trained: 95 Training neural network. Epochs trained: 96 Training neural network. Epochs trained: 97 Training neural network. Epochs trained: 98 Training neural network. Epochs trained: 99 Training neural network. Epochs trained: 100 Training neural network. Epochs trained: 101 Training neural network. Epochs trained: 102 Training neural network. Epochs trained: 103 Training neural network. Epochs trained: 104 Training neural network. Epochs trained: 105 Training neural network. Epochs trained: 106 Training neural network. Epochs trained: 107 Training neural network. Epochs trained: 108 Training neural network. Epochs trained: 109 Training neural network. Epochs trained: 110 Training neural network. Epochs trained: 111 Training neural network. Epochs trained: 112 Training neural network. Epochs trained: 113 Training neural network. Epochs trained: 114 Training neural network. Epochs trained: 115 Training neural network. Epochs trained: 116 Training neural network. Epochs trained: 117 Training neural network. Epochs trained: 118 Training neural network. Epochs trained: 119 Training neural network. Epochs trained: 120 Training neural network. Epochs trained: 121 Training neural network. Epochs trained: 122 Training neural network. Epochs trained: 123 Training neural network. Epochs trained: 124 Training neural network. Epochs trained: 125 Training neural network. Epochs trained: 126 Training neural network. Epochs trained: 127 Training neural network. Epochs trained: 128 Training neural network. Epochs trained: 129 Training neural network. Epochs trained: 130 Training neural network. Epochs trained: 131 Training neural network. Epochs trained: 132 Training neural network. Epochs trained: 133 Training neural network. Epochs trained: 134 Training neural network. Epochs trained: 135 Training neural network. Epochs trained: 136 Training neural network. Epochs trained: 137 Training neural network. Epochs trained: 138 Training neural network. Epochs trained: 139 Training neural network. Epochs trained: 140 Training neural network. Epochs trained: 141 Training neural network. Epochs trained: 142 Training neural network. Epochs trained: 143 Training neural network. Epochs trained: 144 Training neural network. Epochs trained: 145 Training neural network. Epochs trained: 146 Training neural network. Epochs trained: 147 Training neural network. Epochs trained: 148 Training neural network. Epochs trained: 149 Training neural network. Epochs trained: 150 Training neural network. Epochs trained: 151 Training neural network. Epochs trained: 152 Neural network successfully converged after 152 epochs.
+        -------------------------
+        ||||| ROUND 1 STATS |||||:
+        -------------------------
+        Epochs trained: 152
+        Best validation performance: 2.5837
+        -------------------------
+        
+2026-06-26 07:24:28    Done  (2332s)
+2026-06-26 07:24:29    Checkpoint saved -> data/runs/andrae_split_v5_3PARAMS_0.68_weight/andrae_split_v5_3PARAMS_0.68_weight_npe.pkl  (0.6s)
+2026-06-26 07:24:29  ────────────────────────────────────────────────────────────────
+2026-06-26 07:24:29  STEP 4  Calibrating  n=116,351  (split=split)
+2026-06-26 07:24:29    Evaluating calibration test statistics...
+2026-06-26 15:41:55    ts_calib: min=-221.20  max=2.20  (29846s)
+2026-06-26 15:41:55    Fitting ParametricCDFEstimator...  normalize_ts='percentiles', normalize_theta='mean-std'
+Epoch  100/1000  |  loss: 0.02469
+Epoch  200/1000  |  loss: 0.02397
+Epoch  300/1000  |  loss: 0.02366
+Epoch  400/1000  |  loss: 0.02350
+Epoch  500/1000  |  loss: 0.02334
+Epoch  600/1000  |  loss: 0.02329
+Epoch  700/1000  |  loss: 0.02322
+Epoch  800/1000  |  loss: 0.02316
+Epoch  900/1000  |  loss: 0.02314
+Epoch 1000/1000  |  loss: 0.02312
+2026-06-26 16:19:25    Done  (2250s)
+2026-06-26 16:19:25    Checkpoint saved -> data/runs/andrae_split_v5_3PARAMS_0.68_weight/andrae_split_v5_3PARAMS_0.68_weight_calib.pkl  (0.2s)
+2026-06-26 16:19:25  ────────────────────────────────────────────────────────────────
+2026-06-26 16:19:25  STEP 5  Inference on 21 target stars (index 0 = Sun-like)
+2026-06-26 16:19:25    Building evaluation grid  method='box_uniform'  n=250,000
+2026-06-26 16:19:25    Evaluation grid: (250000, 3)
+2026-06-26 16:19:25      LOGG: [-0.832, 5.408]
+2026-06-26 16:19:25      TEFF: [2741.640, 13222.578]
+2026-06-26 16:19:25      M_H: [-4.420, 0.669]
+2026-06-26 16:19:25    Computing LF2I confidence regions...
+
+Calibration already complete
+
+Constructing confidence regions ...
+
+Computing p-values...
+
+Creating set 0...
+2026-06-26 16:19:41    LF2I done  (16s)
+2026-06-26 16:19:41      Sun : 7,024 / 250,000 accepted
+2026-06-26 16:19:41      St 1: 1,620 / 250,000 accepted
+2026-06-26 16:19:41      St 2: 17,542 / 250,000 accepted
+2026-06-26 16:19:41      St 3: 3,487 / 250,000 accepted
+2026-06-26 16:19:41      St 4: 1,124 / 250,000 accepted
+2026-06-26 16:19:41      St 5: 10,815 / 250,000 accepted
+2026-06-26 16:19:41      St 6: 9,312 / 250,000 accepted
+2026-06-26 16:19:41      St 7: 12,546 / 250,000 accepted
+2026-06-26 16:19:41      St 8: 9,527 / 250,000 accepted
+2026-06-26 16:19:41      St 9: 19,177 / 250,000 accepted
+2026-06-26 16:19:41      St10: 8,896 / 250,000 accepted
+2026-06-26 16:19:41      St11: 6,281 / 250,000 accepted
+2026-06-26 16:19:41      St12: 16,404 / 250,000 accepted
+2026-06-26 16:19:41      St13: 31,664 / 250,000 accepted
+2026-06-26 16:19:41      St14: 13,508 / 250,000 accepted
+2026-06-26 16:19:41      St15: 8,593 / 250,000 accepted
+2026-06-26 16:19:41      St16: 23,168 / 250,000 accepted
+2026-06-26 16:19:41      St17: 17,332 / 250,000 accepted
+2026-06-26 16:19:41      St18: 8,188 / 250,000 accepted
+2026-06-26 16:19:41      St19: 5,115 / 250,000 accepted
+2026-06-26 16:19:41      St20: 22,989 / 250,000 accepted
+2026-06-26 16:19:41    Computing HPD credible regions (per target star)...
+2026-06-26 16:19:51    HPD regions done  (10s)
+2026-06-26 16:19:51    Evaluating test statistics at true labels...
+2026-06-26 16:19:56    Checkpoint saved -> data/runs/andrae_split_v5_3PARAMS_0.68_weight/andrae_split_v5_3PARAMS_0.68_weight_inference.pkl  (0.0s)
+2026-06-26 16:19:56  ────────────────────────────────────────────────────────────────
+2026-06-26 16:19:56  STEP 6  LF2I (CD) coverage diagnostics  n_eval=40,000
+2026-06-26 16:51:18    LF2I mean coverage: 0.685  (nominal: 0.680)  (1881s)
+2026-06-26 16:51:18    Checkpoint saved -> data/runs/andrae_split_v5_3PARAMS_0.68_weight/andrae_split_v5_3PARAMS_0.68_weight_diag.pkl  (0.0s)
+2026-06-26 16:51:18  ────────────────────────────────────────────────────────────────
+2026-06-26 16:51:18  STEP 6b  HPD coverage diagnostics  n_diag=40,000  n_samp=2,000
+2026-06-26 16:52:24      HPD coverage: 500/40000 stars
+2026-06-26 16:53:30      HPD coverage: 1000/40000 stars
+2026-06-26 16:54:36      HPD coverage: 1500/40000 stars
+2026-06-26 16:55:42      HPD coverage: 2000/40000 stars
+2026-06-26 16:57:28      HPD coverage: 2500/40000 stars
+2026-06-26 16:58:36      HPD coverage: 3000/40000 stars
+2026-06-26 16:59:43      HPD coverage: 3500/40000 stars
+2026-06-26 17:00:51      HPD coverage: 4000/40000 stars
+2026-06-26 17:01:58      HPD coverage: 4500/40000 stars
+2026-06-26 17:03:06      HPD coverage: 5000/40000 stars
+2026-06-26 17:04:13      HPD coverage: 5500/40000 stars
+2026-06-26 17:05:21      HPD coverage: 6000/40000 stars
+2026-06-26 17:06:29      HPD coverage: 6500/40000 stars
+2026-06-26 17:07:36      HPD coverage: 7000/40000 stars
+2026-06-26 17:08:44      HPD coverage: 7500/40000 stars
+2026-06-26 17:09:51      HPD coverage: 8000/40000 stars
+2026-06-26 17:10:59      HPD coverage: 8500/40000 stars
+2026-06-26 17:12:06      HPD coverage: 9000/40000 stars
+2026-06-26 17:13:14      HPD coverage: 9500/40000 stars
+2026-06-26 17:14:21      HPD coverage: 10000/40000 stars
+2026-06-26 17:15:29      HPD coverage: 10500/40000 stars
+2026-06-26 17:16:36      HPD coverage: 11000/40000 stars
+2026-06-26 17:17:44      HPD coverage: 11500/40000 stars
+2026-06-26 17:18:51      HPD coverage: 12000/40000 stars
+2026-06-26 17:19:59      HPD coverage: 12500/40000 stars
+2026-06-26 17:21:06      HPD coverage: 13000/40000 stars
+2026-06-26 17:22:14      HPD coverage: 13500/40000 stars
+2026-06-26 17:23:21      HPD coverage: 14000/40000 stars
+2026-06-26 17:24:29      HPD coverage: 14500/40000 stars
+2026-06-26 17:25:36      HPD coverage: 15000/40000 stars
+2026-06-26 17:26:44      HPD coverage: 15500/40000 stars
+2026-06-26 17:27:51      HPD coverage: 16000/40000 stars
+2026-06-26 17:28:58      HPD coverage: 16500/40000 stars
+2026-06-26 17:30:06      HPD coverage: 17000/40000 stars
+2026-06-26 17:31:13      HPD coverage: 17500/40000 stars
+2026-06-26 17:32:21      HPD coverage: 18000/40000 stars
+2026-06-26 17:33:28      HPD coverage: 18500/40000 stars
+2026-06-26 17:34:36      HPD coverage: 19000/40000 stars
+2026-06-26 17:35:43      HPD coverage: 19500/40000 stars
+2026-06-26 17:36:51      HPD coverage: 20000/40000 stars
+2026-06-26 17:37:58      HPD coverage: 20500/40000 stars
+2026-06-26 17:39:06      HPD coverage: 21000/40000 stars
+2026-06-26 17:40:13      HPD coverage: 21500/40000 stars
+2026-06-26 17:41:21      HPD coverage: 22000/40000 stars
+2026-06-26 17:42:28      HPD coverage: 22500/40000 stars
+2026-06-26 17:43:35      HPD coverage: 23000/40000 stars
+2026-06-26 17:44:43      HPD coverage: 23500/40000 stars
+2026-06-26 17:45:50      HPD coverage: 24000/40000 stars
+2026-06-26 17:46:58      HPD coverage: 24500/40000 stars
+2026-06-26 17:48:05      HPD coverage: 25000/40000 stars
+2026-06-26 17:49:13      HPD coverage: 25500/40000 stars
+2026-06-26 17:50:20      HPD coverage: 26000/40000 stars
+2026-06-26 17:51:28      HPD coverage: 26500/40000 stars
+2026-06-26 17:52:35      HPD coverage: 27000/40000 stars
+2026-06-26 17:53:43      HPD coverage: 27500/40000 stars
+2026-06-26 17:54:50      HPD coverage: 28000/40000 stars
+2026-06-26 17:55:58      HPD coverage: 28500/40000 stars
+2026-06-26 17:57:05      HPD coverage: 29000/40000 stars
+2026-06-26 17:58:13      HPD coverage: 29500/40000 stars
+2026-06-26 17:59:20      HPD coverage: 30000/40000 stars
+2026-06-26 18:00:28      HPD coverage: 30500/40000 stars
+2026-06-26 18:01:35      HPD coverage: 31000/40000 stars
+2026-06-26 18:02:42      HPD coverage: 31500/40000 stars
+2026-06-26 18:03:50      HPD coverage: 32000/40000 stars
+2026-06-26 18:04:58      HPD coverage: 32500/40000 stars
+2026-06-26 18:06:05      HPD coverage: 33000/40000 stars
+2026-06-26 18:07:13      HPD coverage: 33500/40000 stars
+2026-06-26 18:08:20      HPD coverage: 34000/40000 stars
+2026-06-26 18:09:28      HPD coverage: 34500/40000 stars
+2026-06-26 18:10:35      HPD coverage: 35000/40000 stars
+2026-06-26 18:11:43      HPD coverage: 35500/40000 stars
+2026-06-26 18:12:50      HPD coverage: 36000/40000 stars
+2026-06-26 18:13:58      HPD coverage: 36500/40000 stars
+2026-06-26 18:15:05      HPD coverage: 37000/40000 stars
+2026-06-26 18:16:13      HPD coverage: 37500/40000 stars
+2026-06-26 18:17:20      HPD coverage: 38000/40000 stars
+2026-06-26 18:18:28      HPD coverage: 38500/40000 stars
+2026-06-26 18:19:35      HPD coverage: 39000/40000 stars
+2026-06-26 18:20:42      HPD coverage: 39500/40000 stars
+2026-06-26 18:21:50      HPD coverage: 40000/40000 stars
+2026-06-26 18:21:50    HPD empirical coverage: 0.679  (nominal: 0.680)  (5432s)
+2026-06-26 18:21:50    Fitting HPD coverage estimator (cat-gb) ...
+2026-06-26 18:22:01    HPD global coverage: 0.679
+2026-06-26 18:22:01    Checkpoint saved -> data/runs/andrae_split_v5_3PARAMS_0.68_weight/andrae_split_v5_3PARAMS_0.68_weight_hpd_cov.pkl  (0.0s)
+2026-06-26 18:22:01  ────────────────────────────────────────────────────────────────
+2026-06-26 18:22:01  Pipeline complete.
+2026-06-26 18:22:01    Run directory : /home/export/jdingram/main/metals-xp/data/runs/andrae_split_v5_3PARAMS_0.68_weight
+2026-06-26 18:22:01    split_setting : split
+2026-06-26 18:22:01    npe           : data/runs/andrae_split_v5_3PARAMS_0.68_weight/andrae_split_v5_3PARAMS_0.68_weight_npe.pkl
+2026-06-26 18:22:01    calib         : data/runs/andrae_split_v5_3PARAMS_0.68_weight/andrae_split_v5_3PARAMS_0.68_weight_calib.pkl
+2026-06-26 18:22:01    inference     : data/runs/andrae_split_v5_3PARAMS_0.68_weight/andrae_split_v5_3PARAMS_0.68_weight_inference.pkl
+2026-06-26 18:22:01    diag          : data/runs/andrae_split_v5_3PARAMS_0.68_weight/andrae_split_v5_3PARAMS_0.68_weight_diag.pkl
+2026-06-26 18:22:01    hpd_cov       : data/runs/andrae_split_v5_3PARAMS_0.68_weight/andrae_split_v5_3PARAMS_0.68_weight_hpd_cov.pkl
+2026-06-26 18:22:01  ================================================================
+========================================
+End time : Fri Jun 26 06:22:04 PM EDT 2026
+========================================

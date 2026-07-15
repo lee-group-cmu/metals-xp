@@ -1,0 +1,38 @@
+========================================
+Job ID     : 146347
+Node       : n01
+Start time : Fri Jun  5 07:58:23 AM EDT 2026
+Python     : /home/export/jdingram/.conda/envs/parametric-cd/bin/python
+========================================
+2026-06-05 07:58:31  ================================================================
+2026-06-05 07:58:31    Andrae NPE+LF2I  run=andrae_no_split_v1_4PARAMS_SUBSAMPLE  split=no_split  device=cpu
+2026-06-05 07:58:31  ================================================================
+2026-06-05 07:58:31  ────────────────────────────────────────────────────────────────
+2026-06-05 07:58:31  STEP 1  Load Andrae training set
+2026-06-05 07:58:32    Loaded 466,002 rows from data/training_set_complete.parquet
+2026-06-05 07:58:32    Input features: 153
+2026-06-05 07:58:32    Parameters    : ['LOGG', 'TEFF', 'M_H', 'ALPHA_M']
+2026-06-05 07:58:33    After dropna: 465,132 rows
+2026-06-05 07:58:33  ────────────────────────────────────────────────────────────────
+2026-06-05 07:58:33  STEP 2  Split  (split_setting=no_split)
+2026-06-05 07:58:33    Target stars held out: 21 (index 0 = Sun-like 4660210013529490176)
+2026-06-05 07:58:33    Train: 418,599  Calib: 418,599  Diag: 46,512  Targets: 21
+2026-06-05 07:58:33    (train and calibration sets are identical)
+2026-06-05 07:58:33    Features z-scored using train-set mean/std
+2026-06-05 07:58:34    Subsampled 12%: train=52,324  calib=52,324  diag=5,814
+2026-06-05 07:58:34    Prior: KDE (bandwidth='scott') on theta_train
+2026-06-05 07:58:34  ────────────────────────────────────────────────────────────────
+2026-06-05 07:58:34  STEP 3  Training NPE  estimator=maf  n=52,324  (split=no_split)
+ Training neural network. Epochs trained: 1 Training neural network. Epochs trained: 2 Training neural network. Epochs trained: 3 Training neural network. Epochs trained: 4 Training neural network. Epochs trained: 5 Training neural network. Epochs trained: 6 Training neural network. Epochs trained: 7 Training neural network. Epochs trained: 8 Training neural network. Epochs trained: 9 Training neural network. Epochs trained: 10 Training neural network. Epochs trained: 11 Training neural network. Epochs trained: 12 Training neural network. Epochs trained: 13 Training neural network. Epochs trained: 14 Training neural network. Epochs trained: 15 Training neural network. Epochs trained: 16 Training neural network. Epochs trained: 17 Training neural network. Epochs trained: 18 Training neural network. Epochs trained: 19 Training neural network. Epochs trained: 20 Training neural network. Epochs trained: 21 Training neural network. Epochs trained: 22 Training neural network. Epochs trained: 23 Training neural network. Epochs trained: 24 Training neural network. Epochs trained: 25 Training neural network. Epochs trained: 26 Training neural network. Epochs trained: 27 Training neural network. Epochs trained: 28 Training neural network. Epochs trained: 29 Training neural network. Epochs trained: 30 Training neural network. Epochs trained: 31 Training neural network. Epochs trained: 32 Training neural network. Epochs trained: 33 Training neural network. Epochs trained: 34 Training neural network. Epochs trained: 35 Training neural network. Epochs trained: 36 Training neural network. Epochs trained: 37 Training neural network. Epochs trained: 38 Training neural network. Epochs trained: 39 Training neural network. Epochs trained: 40 Training neural network. Epochs trained: 41 Training neural network. Epochs trained: 42 Training neural network. Epochs trained: 43 Training neural network. Epochs trained: 44 Training neural network. Epochs trained: 45 Training neural network. Epochs trained: 46 Training neural network. Epochs trained: 47 Neural network successfully converged after 47 epochs.
+        -------------------------
+        ||||| ROUND 1 STATS |||||:
+        -------------------------
+        Epochs trained: 47
+        Best validation performance: 1.5163
+        -------------------------
+        
+2026-06-05 08:00:26    Done  (112s)
+2026-06-05 08:00:26    Checkpoint saved -> data/runs/andrae_no_split_v1_4PARAMS_SUBSAMPLE/andrae_no_split_v1_4PARAMS_SUBSAMPLE_npe.pkl  (0.1s)
+2026-06-05 08:00:26  ────────────────────────────────────────────────────────────────
+2026-06-05 08:00:26  STEP 4  Calibrating  n=52,324  (split=no_split)
+2026-06-05 08:00:26    Evaluating calibration test statistics...
