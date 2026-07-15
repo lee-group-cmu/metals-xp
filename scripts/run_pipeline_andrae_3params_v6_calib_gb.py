@@ -85,6 +85,17 @@ RUN_PE     = True
 N_PE_EVAL  = 4_000          # diagnostic stars for set-size evaluation
 PE_CHUNK   = 20             # stars per grid-evaluation chunk (memory control)
 
+# Restrict set-size normalization to the empirical label support (alpha-shape
+# of the population labels) — the box-uniform grid extends far outside it.
+# Mirrors the support masking of the paper figures.
+PE_SUPPORT_MASK  = True
+PE_SUPPORT_ALPHA = 1.9      # alphashape concavity (as in andrae_figures_3params)
+PE_SUPPORT_SUB   = 10_000   # label subsample used to build the support hull
+
+# Resume: default every LOAD_*_FROM (except STEP 7) to this run's own existing
+# checkpoints, so a resubmission recomputes only what is missing/stale.
+RESUME_FROM_OWN_CKPTS = True
+
 # ── Reproducibility ────────────────────────────────────────────────────────────
 SEED = 42
 
@@ -193,6 +204,20 @@ def load_ckpt(path: str) -> dict:
     log.info(f'  Loading checkpoint: {path}')
     with open(path, 'rb') as fh:
         return pickle.load(fh)
+
+
+def _own_ckpt(tag: str):
+    p = _ckpt_path(tag)
+    return p if os.path.exists(p) else None
+
+if RESUME_FROM_OWN_CKPTS:
+    LOAD_CALIB_FROM     = LOAD_CALIB_FROM     or _own_ckpt('calib')
+    LOAD_INFERENCE_FROM = LOAD_INFERENCE_FROM or _own_ckpt('inference')
+    LOAD_DIAG_FROM      = LOAD_DIAG_FROM      or _own_ckpt('diag_multi')
+    # STEP 7 (pe) is intentionally NOT auto-resumed: it recomputes unless
+    # LOAD_PE_FROM is set explicitly.
+    log.info('  Resume-from-own-checkpoints enabled; steps with existing '
+             'checkpoints will be loaded, STEP 7 will recompute.')
 
 
 # ── Level helpers ──────────────────────────────────────────────────────────────
@@ -587,6 +612,32 @@ elif RUN_PE:
     grid_np  = eval_grid.numpy()
     n_grid   = len(grid_np)
 
+    # Label-support mask over the evaluation grid (see settings). Built from a
+    # subsample of the FULL population labels, identical across all runs.
+    if PE_SUPPORT_MASK:
+        log.info(f'  Building label-support mask  alpha={PE_SUPPORT_ALPHA}  '
+                 f'sub={PE_SUPPORT_SUB:,}')
+        t0 = time.time()
+        _rng_sup = np.random.default_rng(SEED + 4)
+        _sub_sup = y_all[_rng_sup.choice(N, size=min(PE_SUPPORT_SUB, N),
+                                         replace=False)].astype(np.float64)
+        try:
+            _hull = alphashape.alphashape(_sub_sup, PE_SUPPORT_ALPHA)
+            support_mask = np.asarray(_hull.contains(grid_np.astype(np.float64)),
+                                      dtype=bool)
+        except Exception as _e:
+            log.warning(f'  alphashape failed ({_e}); falling back to Delaunay hull')
+            support_mask = Delaunay(_sub_sup).find_simplex(grid_np) >= 0
+        if support_mask.sum() < 1_000:
+            log.warning('  Support mask nearly empty; disabling masking')
+            support_mask = np.ones(n_grid, dtype=bool)
+        log.info(f'  Support mask: {support_mask.sum():,}/{n_grid:,} grid points '
+                 f'in support  ({time.time() - t0:.0f}s)')
+    else:
+        support_mask = np.ones(n_grid, dtype=bool)
+    sup_idx = np.where(support_mask)[0]
+    n_sup   = len(sup_idx)
+
     # Critical values on the grid: one prediction pass per level.
     cv_grid = {}
     for lvl in CONFIDENCE_LEVELS:
@@ -603,7 +654,8 @@ elif RUN_PE:
                                          mode='confidence_sets'))   # (chunk, n_grid)
         for lvl in CONFIDENCE_LEVELS:
             cd_sizes[level_tag(lvl)][c0:c1] = \
-                (ts_grid >= cv_grid[level_tag(lvl)][None, :]).mean(axis=1)
+                (ts_grid[:, sup_idx] >=
+                 cv_grid[level_tag(lvl)][sup_idx][None, :]).mean(axis=1)
         if (c1 // PE_CHUNK) % 10 == 0 or c1 == n_pe:
             _el = time.time() - t0
             log.info(f'    sizes: {c1}/{n_pe} stars  ({_el:.0f}s elapsed, '
@@ -612,9 +664,12 @@ elif RUN_PE:
     pe_ckpt = {
         'theta_pe':          theta_pe.numpy(),
         'source_ids':        sids_pe,
-        'cd_sizes':          cd_sizes,
+        'cd_sizes':          cd_sizes,          # in-support accepted fraction
         'confidence_levels': CONFIDENCE_LEVELS,
         'n_eval_grid':       n_grid,
+        'support_masked':    bool(PE_SUPPORT_MASK),
+        'n_support':         int(n_sup),
+        'pe_support_alpha':  PE_SUPPORT_ALPHA if PE_SUPPORT_MASK else None,
         'pe_index_seed':     SEED + 3,
     }
     save_ckpt(pe_ckpt, 'pe')

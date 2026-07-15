@@ -120,6 +120,18 @@ N_PE_EVAL  = 4_000          # diagnostic stars for point-estimate comparison
 PE_CHUNK   = 20             # stars per grid-evaluation chunk (memory control)
 N_PE_SAMP  = 2_000          # posterior samples per star (mean/median estimates)
 
+# Restrict the focal/mode argmax and set-size normalization to the empirical
+# label support (alpha-shape of the population labels) — the box-uniform grid
+# extends far outside it, where the amortized calibration extrapolates and its
+# argmax is meaningless. Mirrors the support masking of the paper figures.
+PE_SUPPORT_MASK  = True
+PE_SUPPORT_ALPHA = 1.9      # alphashape concavity (as in andrae_figures_3params)
+PE_SUPPORT_SUB   = 10_000   # label subsample used to build the support hull
+
+# Resume: default every LOAD_*_FROM (except STEP 7) to this run's own existing
+# checkpoints, so a resubmission recomputes only what is missing/stale.
+RESUME_FROM_OWN_CKPTS = True
+
 # ── Reproducibility ────────────────────────────────────────────────────────────
 SEED = 42
 
@@ -240,6 +252,22 @@ def load_ckpt(path: str) -> dict:
     log.info(f'  Loading checkpoint: {path}')
     with open(path, 'rb') as fh:
         return pickle.load(fh)
+
+
+def _own_ckpt(tag: str):
+    p = _ckpt_path(tag)
+    return p if os.path.exists(p) else None
+
+if RESUME_FROM_OWN_CKPTS:
+    LOAD_NPE_FROM       = LOAD_NPE_FROM       or _own_ckpt('npe')
+    LOAD_CALIB_FROM     = LOAD_CALIB_FROM     or _own_ckpt('calib')
+    LOAD_INFERENCE_FROM = LOAD_INFERENCE_FROM or _own_ckpt('inference')
+    LOAD_DIAG_FROM      = LOAD_DIAG_FROM      or _own_ckpt('diag_multi')
+    LOAD_HPD_COV_FROM   = LOAD_HPD_COV_FROM   or _own_ckpt('hpd_cov_multi')
+    # STEP 7 (pe) is intentionally NOT auto-resumed: it recomputes unless
+    # LOAD_PE_FROM is set explicitly.
+    log.info('  Resume-from-own-checkpoints enabled; steps with existing '
+             'checkpoints will be loaded, STEP 7 will recompute.')
 
 
 # ── Level helpers ──────────────────────────────────────────────────────────────
@@ -892,7 +920,35 @@ elif RUN_PE:
     grid_np  = eval_grid.numpy()
     n_grid   = len(grid_np)
 
+    # Label-support mask over the evaluation grid (see settings). Built from a
+    # subsample of the FULL population labels (y_all), so it is identical
+    # across all runs regardless of training-set selection.
+    if PE_SUPPORT_MASK:
+        log.info(f'  Building label-support mask  alpha={PE_SUPPORT_ALPHA}  '
+                 f'sub={PE_SUPPORT_SUB:,}')
+        t0 = time.time()
+        _rng_sup = np.random.default_rng(SEED + 4)
+        _sub_sup = y_all[_rng_sup.choice(N, size=min(PE_SUPPORT_SUB, N),
+                                         replace=False)].astype(np.float64)
+        try:
+            _hull = alphashape.alphashape(_sub_sup, PE_SUPPORT_ALPHA)
+            support_mask = np.asarray(_hull.contains(grid_np.astype(np.float64)),
+                                      dtype=bool)
+        except Exception as _e:
+            log.warning(f'  alphashape failed ({_e}); falling back to Delaunay hull')
+            support_mask = Delaunay(_sub_sup).find_simplex(grid_np) >= 0
+        if support_mask.sum() < 1_000:
+            log.warning('  Support mask nearly empty; disabling masking')
+            support_mask = np.ones(n_grid, dtype=bool)
+        log.info(f'  Support mask: {support_mask.sum():,}/{n_grid:,} grid points '
+                 f'in support  ({time.time() - t0:.0f}s)')
+    else:
+        support_mask = np.ones(n_grid, dtype=bool)
+    sup_idx = np.where(support_mask)[0]
+    n_sup   = len(sup_idx)
+
     pe_focal    = np.zeros((n_pe, PARAM_DIM), dtype=np.float64)   # CD point estimate
+    pe_focal_raw = np.zeros((n_pe, PARAM_DIM), dtype=np.float64)  # unmasked (diagnostic)
     pe_mode     = np.zeros((n_pe, PARAM_DIM), dtype=np.float64)   # posterior grid-mode
     pe_mean     = np.zeros((n_pe, PARAM_DIM), dtype=np.float64)   # posterior mean
     pe_median   = np.zeros((n_pe, PARAM_DIM), dtype=np.float64)   # posterior median
@@ -916,27 +972,30 @@ elif RUN_PE:
                         np.tile(grid_np, (c1 - c0, 1))])
         p_grid = calib_estimator.predict_proba(X=_X)[:, 1].reshape(c1 - c0, n_grid)
 
-        # point estimates from the two surfaces
-        pe_focal[c0:c1] = grid_np[np.argmax(p_grid,  axis=1)]
-        pe_mode[c0:c1]  = grid_np[np.argmax(ts_grid, axis=1)]
+        # point estimates from the two surfaces — argmax restricted to the
+        # label support (raw, unrestricted argmax kept for diagnostics)
+        _p_sup, _t_sup  = p_grid[:, sup_idx], ts_grid[:, sup_idx]
+        pe_focal[c0:c1]     = grid_np[sup_idx[np.argmax(_p_sup, axis=1)]]
+        pe_mode[c0:c1]      = grid_np[sup_idx[np.argmax(_t_sup, axis=1)]]
+        pe_focal_raw[c0:c1] = grid_np[np.argmax(p_grid, axis=1)]
 
-        # CD set sizes: fraction of grid with p >= alpha
+        # CD set sizes: fraction of IN-SUPPORT grid points with p >= alpha
         for lvl in CONFIDENCE_LEVELS:
-            cd_sizes[level_tag(lvl)][c0:c1] = (p_grid >= 1.0 - lvl).mean(axis=1)
+            cd_sizes[level_tag(lvl)][c0:c1] = (_p_sup >= 1.0 - lvl).mean(axis=1)
             if RECALIBRATE:
                 cd_sizes_rc[level_tag(lvl)][c0:c1] = \
-                    (p_grid >= alpha_recal[lvl]).mean(axis=1)
+                    (_p_sup >= alpha_recal[lvl]).mean(axis=1)
 
-        # HPD set sizes on the same grid: smallest set of grid points whose
-        # normalized posterior mass reaches the credible level (the same
-        # definition as lf2i.utils.other_methods.hpd_region, computed directly)
+        # HPD set sizes on the same in-support grid: smallest set of grid
+        # points whose normalized posterior mass reaches the credible level
+        # (same definition as lf2i's hpd_region, computed directly)
         for r in range(c1 - c0):
-            lp   = ts_grid[r] - ts_grid[r].max()
+            lp   = _t_sup[r] - _t_sup[r].max()
             w    = np.exp(lp); w /= w.sum()
             cums = np.cumsum(np.sort(w)[::-1])
             for lvl in CONFIDENCE_LEVELS:
                 hpd_sizes[level_tag(lvl)][c0 + r] = \
-                    (np.searchsorted(cums, lvl) + 1) / n_grid
+                    (np.searchsorted(cums, lvl) + 1) / n_sup
 
         # posterior mean/median from samples
         for r in range(c1 - c0):
@@ -954,15 +1013,19 @@ elif RUN_PE:
     pe_ckpt = {
         'theta_pe':     theta_pe.numpy(),      # truths
         'source_ids':   sids_pe,
-        'pe_focal':     pe_focal,              # CD point estimates
-        'pe_mode':      pe_mode,               # posterior grid-mode
+        'pe_focal':     pe_focal,              # CD point estimates (support-masked)
+        'pe_focal_raw': pe_focal_raw,          # unmasked argmax (diagnostic only)
+        'pe_mode':      pe_mode,               # posterior grid-mode (support-masked)
         'pe_mean':      pe_mean,
         'pe_median':    pe_median,
-        'cd_sizes':     cd_sizes,              # accepted-grid fraction per level
+        'cd_sizes':     cd_sizes,              # in-support accepted fraction per level
         'cd_sizes_recal': cd_sizes_rc,
         'hpd_sizes':    hpd_sizes,
         'confidence_levels': CONFIDENCE_LEVELS,
         'n_eval_grid':  n_grid,
+        'support_masked': bool(PE_SUPPORT_MASK),
+        'n_support':    int(n_sup),
+        'pe_support_alpha': PE_SUPPORT_ALPHA if PE_SUPPORT_MASK else None,
         'pe_index_seed': SEED + 3,
     }
     save_ckpt(pe_ckpt, 'pe')

@@ -55,6 +55,17 @@ Level-key conventions: lf2i model dict uses `f'{lvl:.2f}'` (`'0.68'`, `'0.95'`,
 fraction (`'683'`, `'955'`, `'997'`).
 
 Every step supports `LOAD_*_FROM` checkpoint hooks for restarts, exactly like v5.
+With `RESUME_FROM_OWN_CKPTS = True` (default), a resubmission auto-loads every
+existing checkpoint of its own run and recomputes only STEP 7 (and anything
+missing) — so re-running a completed job is a ~1–2.5 h STEP-7 refresh.
+
+**Support masking (STEP 7 / notebooks).** Focal/mode argmaxes and set-size
+normalization are restricted to the empirical label support (alpha-shape of
+the population labels, α=1.9 — the same masking the paper figures apply to the
+CD surface). The box-uniform grid extends far outside the support, where the
+amortized calibration extrapolates and its argmax is meaningless; unmasked
+focal points from pre-patch runs are kept in `_pe.pkl` as `pe_focal_raw` for
+diagnostics only.
 
 ## Shared design guarantees
 
