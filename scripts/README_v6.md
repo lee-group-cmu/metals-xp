@@ -14,6 +14,7 @@ Companion to the top-level `ACTION_PLAN.md`. All runs execute on wright
 |---|---|---|---|---|
 | `run_pipeline_andrae_3params_v6_calib_mm3s.py` | `andrae_v6_3p_calib_mm3s` | multimodal weight (Gaussians at α = 1−γ for each σ level) + post-calibration; owns the multi-level **HPD coverage reference** | NPE + ts_calib | ~5–7 h |
 | `run_pipeline_andrae_3params_v6_calib_unif.py` | `andrae_v6_3p_calib_unif` | uniform weight (unweighted CRPS/pinball) + post-calibration | NPE + ts_calib | ~4–6 h |
+| `run_pipeline_andrae_3params_v6_calib_pe99.py` | `andrae_v6_3p_calib_pe99` | **point-estimate weight**: unimodal gaussian at α=0.99, bw 0.05 (prioritizes the upper-CDF focal region; sets rely on post-calibration) | NPE + ts_calib | ~4–6 h |
 | `run_pipeline_andrae_3params_v6_calib_gb.py` | `andrae_v6_3p_calib_gb` | critical values via CatBoost quantile regression (per level) | NPE + ts_calib | ~2–3 h |
 | `run_pipeline_andrae_3params_v6_calib_nn.py` | `andrae_v6_3p_calib_nn` | critical values via NN quantile regression (per level) | NPE + ts_calib | ~2–3 h |
 | `run_pipeline_andrae_3params_v6_sel_mh.py` | `andrae_v6_3p_sel_mh` | **selection effect**: training thinned by logistic P(keep\|M_H), midpoint −0.5, width 0.15; multimodal calib | nothing (new NPE) | ~12–14 h |
