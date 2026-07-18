@@ -983,15 +983,31 @@ elif RUN_PE:
         _rng_sup = np.random.default_rng(SEED + 4)
         _sub_sup = y_all[_rng_sup.choice(N, size=min(PE_SUPPORT_SUB, N),
                                          replace=False)].astype(np.float64)
+        _hull = None
         try:
             _hull = alphashape.alphashape(_sub_sup, PE_SUPPORT_ALPHA)
+            # VALIDATE: trimesh.contains() silently returns garbage (often
+            # all-False) on a non-watertight 3D mesh — the label sample itself
+            # must be classified inside, else the hull is unusable.
+            _frac_in = float(np.mean(np.asarray(
+                _hull.contains(_sub_sup[:2000]), dtype=bool)))
+            if _frac_in < 0.90:
+                log.warning(f'  alpha-shape hull rejected (classifies only '
+                            f'{_frac_in:.0%} of its own label sample as inside)')
+                _hull = None
+        except Exception as _e:
+            log.warning(f'  alphashape failed ({_e})')
+            _hull = None
+        if _hull is not None:
             support_mask = np.asarray(_hull.contains(grid_np.astype(np.float64)),
                                       dtype=bool)
-        except Exception as _e:
-            log.warning(f'  alphashape failed ({_e}); falling back to Delaunay hull')
+        else:
+            log.warning('  Falling back to Delaunay (convex) hull for the '
+                        'support mask')
             support_mask = Delaunay(_sub_sup).find_simplex(grid_np) >= 0
         if support_mask.sum() < 1_000:
-            log.warning('  Support mask nearly empty; disabling masking')
+            log.warning('  Support mask nearly empty even after fallback; '
+                        'disabling masking')
             support_mask = np.ones(n_grid, dtype=bool)
         log.info(f'  Support mask: {support_mask.sum():,}/{n_grid:,} grid points '
                  f'in support  ({time.time() - t0:.0f}s)')
