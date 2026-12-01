@@ -1,0 +1,53 @@
+\begin{deluxetable}{lrrrcrrc}
+\digitalasset
+\tablewidth{0pt}
+\tabletypesize{\scriptsize}
+\tablecaption{Per-cluster Results of the Coverage-count Consistency Test for the Displayed Open Clusters ([M/H]) \label{tab:oc_consistency}}
+\tablehead{\colhead{Cluster} & \colhead{$N$} & \multicolumn{3}{c}{68\%} & \multicolumn{3}{c}{95\%} \\ \cline{3-5} \cline{6-8}
+\colhead{} & \colhead{} & \colhead{$c_{\max}$} & \colhead{$p$} & \colhead{Test} & \colhead{$c_{\max}$} & \colhead{$p$} & \colhead{Test}}
+\startdata
+ASCC\_21 & 11 & 7 & 0.481 & \checkmark & 10 & 0.401 & \checkmark \\
+Berkeley\_17 & 8 & 7 & 0.953 & \checkmark & 8 & 1.000 & \checkmark \\
+Collinder\_261 & 7 & 5 & 0.706 & \checkmark & 6 & 0.278 & \checkmark \\
+Collinder\_69 & 42 & 21 & 0.010 & $\times$ & 32 & $<\!10^{-3}$ & $\times$ \\
+Czernik\_20 & 6 & 6 & 1.000 & \checkmark & 6 & 1.000 & \checkmark \\
+Gulliver\_6 & 35 & 20 & 0.110 & $\times$ & 32 & 0.212 & \checkmark \\
+IC\_166 & 18 & 10 & 0.181 & $\times$ & 18 & 1.000 & \checkmark \\
+IC\_1805 & 6 & 3 & 0.288 & $\times$ & 4 & 0.027 & $\times$ \\
+Melotte\_20 & 66 & 37 & 0.025 & $\times$ & 63 & 0.583 & \checkmark \\
+Melotte\_22 & 224 & 152 & 0.472 & \checkmark & 214 & 0.569 & \checkmark \\
+Melotte\_25 & 67 & 40 & 0.086 & $\times$ & 65 & 0.815 & \checkmark \\
+NGC\_1245 & 23 & 18 & 0.899 & \checkmark & 23 & 1.000 & \checkmark \\
+NGC\_1798 & 8 & 6 & 0.777 & \checkmark & 8 & 1.000 & \checkmark \\
+NGC\_1817 & 7 & 6 & 0.931 & \checkmark & 7 & 1.000 & \checkmark \\
+NGC\_188 & 58 & 43 & 0.866 & \checkmark & 52 & 0.048 & \checkmark \\
+NGC\_1977 & 10 & 4 & 0.061 & $\times$ & 8 & 0.073 & \checkmark \\
+NGC\_2168 & 107 & 44 & $<\!10^{-3}$ & $\times$ & 82 & $<\!10^{-3}$ & $\times$ \\
+NGC\_2243 & 8 & 8 & 1.000 & \checkmark & 8 & 1.000 & \checkmark \\
+NGC\_2244 & 17 & 10 & 0.276 & $\times$ & 15 & 0.180 & \checkmark \\
+NGC\_2420 & 12 & 10 & 0.933 & \checkmark & 12 & 1.000 & \checkmark \\
+NGC\_2632 & 140 & 60 & $<\!10^{-3}$ & $\times$ & 132 & 0.306 & \checkmark \\
+NGC\_2682 & 293 & 154 & $<\!10^{-3}$ & $\times$ & 261 & $<\!10^{-3}$ & $\times$ \\
+NGC\_6791 & 62 & 51 & 0.996 & \checkmark & 61 & 0.944 & \checkmark \\
+NGC\_6811 & 8 & 7 & 0.953 & \checkmark & 8 & 1.000 & \checkmark \\
+NGC\_6819 & 43 & 36 & 0.993 & \checkmark & 43 & 1.000 & \checkmark \\
+NGC\_752 & 65 & 43 & 0.402 & \checkmark & 61 & 0.343 & \checkmark \\
+NGC\_7789 & 87 & 54 & 0.130 & $\times$ & 76 & 0.002 & $\times$ \\
+Ruprecht\_147 & 19 & 13 & 0.591 & \checkmark & 19 & 1.000 & \checkmark \\
+Trumpler\_5 & 9 & 8 & 0.968 & \checkmark & 9 & 1.000 & \checkmark \\
+\enddata
+\tablecomments{For each cluster, $N$ is the number of member stars, $c_{\max}=\max_\theta\sum_i\mathbf{1}\{\theta\in I_i\}$ is the largest number of member confidence intervals $I_i$ (at the stated level $1-\alpha$) with a common point, and $p=\mathrm{P}[\mathrm{Bin}(N,1-\alpha)\le c_{\max}]$. A cluster fails ($\times$) the test of a single common value if $p<\alpha$ and passes (\checkmark) otherwise.}
+\end{deluxetable}
+
+
+\begin{deluxetable}{llrrrrr}
+\tablewidth{0pt}
+\tabletypesize{\scriptsize}
+\tablecaption{Level-wise Summary of the Open-cluster Consistency Tests \label{tab:oc_consistency_summary}}
+\tablehead{\colhead{Parameter} & \colhead{Level} & \colhead{Clusters} & \colhead{Pass} & \colhead{Fail} & \colhead{Fail fraction} & \colhead{Nominal $\alpha$}}
+\startdata
+[M/H] & 68\% & 29 & 17 & 12 & 41\% & 32\% \\
+[M/H] & 95\% & 29 & 24 & 5 & 17\% & 5\% \\
+\enddata
+\tablecomments{A cluster fails when the coverage-count test rejects the hypothesis that all its member stars share one parameter value (Table~\ref{tab:oc_consistency}). Under a true common value, the fail fraction would be at most the nominal $\alpha$.}
+\end{deluxetable}

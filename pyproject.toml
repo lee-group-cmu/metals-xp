@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metalsxp"
+version = "0.0.1"
+description = "A Catalog of Stellar Properties with Reliable Uncertainties from Gaia DR3 XP Spectra"
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = [
+    "stellar abundances",
+    "catalogs",
+    "astrostatistics",
+    "statistical methods",
+]
+authors = [
+    {name = "Joshua D. Ingram", email = "jdingram@andrew.cmu.edu"},
+    {name = "James Carzon", email = "jamescarzon98@gmail.com"}
+]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.11",
+    "pandas>=2.2",
+    "matplotlib>=3.8",
+    "scikit-learn==1.9.1",
+    "torch>=2.0",
+    "astropy>=6.0",
+    "pyarrow>=15",
+    "lf2i @ git+https://github.com/lee-group-cmu/lf2i@4cc3b239c200393a9b08e2c4c5dcaf7428b03a7d",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[project.optional-dependencies]
+notebook = ["jupyter", "nbconvert"]
+catalog = ["gaiaxpy", "gaiadr3-zeropoint", "requests"]
